@@ -908,9 +908,11 @@ textarea.big{min-height:130px}
         <p class="muted" style="margin:4px 0 10px">Resumo do plano organizado pelos sete itens que o material exige. O detalhamento parte a parte está na aba Propostas.</p>
         <label class="f">Solução proposta<textarea id="en-sol" data-p="rot/info/solucao" style="min-height:420px"></textarea></label></details>
       <details class="card"><summary><span>Material complementar</span></summary>
-        <p class="muted" style="margin:4px 0 10px">O professor pede o material como link (pasta do Google Drive ou YouTube). O botão “Imprimir material complementar” gera um PDF com o que o painel tem e o roteiro não usa: mapa de atores, fluxograma, indicadores, linha do tempo, perguntas e respostas e siglas. Os slides saem pelo botão da aba Apresentação.</p>
-        <div class="toolbar" style="margin-bottom:12px"><button class="btn primary" id="matPrint" type="button">Imprimir material complementar</button></div>
+        <p class="muted" style="margin:4px 0 10px">O professor pede o material como link (pasta do Google Drive ou YouTube). Cada botão abaixo gera um PDF separado, sem capa (a capa fica no Relatório Final), com o que o painel tem e o roteiro não usa: mapa de atores (com a matriz em imagem), fluxograma, indicadores, linha do tempo, perguntas e respostas, siglas e a descrição da ferramenta de apoio, com o link. Os slides saem pelo botão da aba Apresentação.</p>
+        <div class="kicker" style="margin:4px 0 6px">Imprimir cada parte em PDF separado</div><div class="toolbar" id="matBtns" style="margin-bottom:12px;flex-wrap:wrap"></div>
         <label class="f">Itens, um por linha<textarea id="en-mat" data-p="rot/info/material" style="min-height:120px"></textarea></label>
+        <label class="f">Link da ferramenta de apoio (endereço do painel no GitHub)<input type="text" id="en-ferrlk" data-p="rot/info/ferramentaLink" placeholder="https://"></label>
+        <label class="f">A ferramenta de apoio: como o painel foi construído (entra no fim do PDF)<textarea id="en-ferr" data-p="rot/info/ferramenta" style="min-height:220px"></textarea></label>
         <div class="kicker" style="margin:16px 0 6px">Fluxograma da mediação</div>
         <div class="fluxo" id="fluxo"></div>
         <div class="toolbar" style="margin-top:8px"><button class="btn" id="fluxoPrint" type="button">Imprimir o fluxograma</button></div>
@@ -1230,7 +1232,7 @@ const IMPORT_REFS=[
  {tipo:'livro',autores:'Miranda Fricker',titulo:'Epistemic injustice',subtitulo:'power and the ethics of knowing',local:'Oxford',editora:'Oxford University Press',ano:'2007',c:['justica'],nota:'Origem dos conceitos de injustiça testemunhal e injustiça hermenêutica.'},
  {tipo:'lei',jur:'BRASIL',titulo:'Lei nº 6.437, de 20 de agosto de 1977',ementa:'Configura infrações à legislação sanitária federal, estabelece as sanções respectivas, e dá outras providências',pub:'Diário Oficial da União',local:'Brasília, DF',dataPub:'24 ago. 1977',c:['visa','@limites'],nota:'É a lei de infrações sanitárias. O texto recebido a chamava de “Código Sanitário Federal”, o que não é correto.'},
  {tipo:'artigo',autores:'PORTO, Marcelo Firpo de Souza\nROCHA, Diogo Ferreira da\nFINAMORE, Renan',titulo:'Saúde coletiva, território e conflitos ambientais',subtitulo:'bases para um enfoque socioambiental crítico',periodico:'Ciência & Saúde Coletiva',local:'Rio de Janeiro',volume:'19',numero:'10',paginas:'4071-4080',ano:'2014',c:['visa','epistemologias'],conferir:true,nota:'Conferir: o texto recebido dava outro título (“ecologia de saberes e vigilância popular em saúde”). O artigo desses autores que conheço, na mesma revista e volume, tem o título acima.'},
- {tipo:'livro',autores:'Geraldo Lucchese',titulo:'Globalização e regulação sanitária',subtitulo:'os rumos da vigilância sanitária no Brasil',local:'Brasília, DF',editora:'Anvisa',ano:'2008',c:['visa','@limites'],conferir:true,nota:'Conferir: o texto recebido dava só “Vigilância sanitária no Brasil”, título que não localizei. A obra de Lucchese que conheço é esta; confirmem antes de citar.'},
+ {tipo:'capitulo',autores:'LUCCHESE, Geraldo',titulo:'A vigilância sanitária no Sistema Único de Saúde',orgs:'DE SETA, M. H.\nPEPE, V. L. E.\nO’DWYER, G.',livro:'Gestão e vigilância sanitária',local:'Rio de Janeiro',editora:'Editora Fiocruz',ano:'2006',paginas:'33-47',doi:'10.7476/9788575413265.0004',c:['visa','@limites'],nota:'Conferido no PDF (SciELO Livros). A ação educativa da vigilância sanitária e sua articulação com a ação punitiva estão na p. 34.'},
  {tipo:'artigo',autores:'ANSELL, Chris\nGASH, Alison',titulo:'Collaborative governance in theory and practice',periodico:'Journal of Public Administration Research and Theory',volume:'18',numero:'4',paginas:'543-571',ano:'2008',doi:'10.1093/jopart/mum032',c:['governanca'],nota:'Referência internacional sobre o ciclo da governança colaborativa.'},
  {tipo:'lei',jur:'BRASIL. Ministério da Saúde',titulo:'Portaria nº 198, de 13 de fevereiro de 2004',ementa:'Institui a Política Nacional de Educação Permanente em Saúde como estratégia do Sistema Único de Saúde para a formação e o desenvolvimento de trabalhadores para o setor e dá outras providências',pub:'Diário Oficial da União',local:'Brasília, DF',dataPub:'16 fev. 2004',c:['eps']},
  {tipo:'artigo',autores:'CECCIM, Ricardo Burg',titulo:'Educação permanente em saúde',subtitulo:'desafio ambicioso e necessário',periodico:'Interface: Comunicação, Saúde, Educação',local:'Botucatu',volume:'9',numero:'16',paginas:'161-177',ano:'2005',c:['eps']},
@@ -1703,11 +1705,11 @@ const CONC_SINT_V2={
  mediacao:`Segundo a Lei nº 13.140/2015, mediação é a atividade técnica de um terceiro imparcial, sem poder decisório, que auxilia as partes a construir soluções consensuais; entre seus princípios figuram a imparcialidade, a isonomia entre as partes, a autonomia da vontade, a confidencialidade e a boa-fé. Bacellar (2012) e o Manual de Mediação Judicial do CNJ (AZEVEDO, 2016) indicam esse método para relações que persistem depois do conflito, como a da UBS com o território. Para o plano, o princípio da isonomia tem consequência direta: impede que o assédio seja mediado com a vítima.`,
  atores:`Para Matus (1993), governar é participar de um jogo entre atores sociais que possuem projetos próprios, recursos desiguais e diferentes graus de governabilidade. Analisar atores, nessa perspectiva, significa distinguir interesses de posições declaradas e mapear poder e alianças. A matriz poder × interesse de Mendelow (1991) orientou a classificação dos 19 atores do caso, cujo resultado compõe o material complementar e fundamenta a escolha de pontes como Márcia Torres e o Ministério Público.`,
  racismo:`Grosfoguel (2016) denomina racismo/sexismo epistêmico a inferiorização dos conhecimentos produzidos por povos não ocidentais e por mulheres, que só adquirem validade quando confirmados pela ciência ocidental; o apagamento desses saberes é por ele tratado como epistemicídio. No caso, o conceito explica por que o saber de Dona Margarida é lido como infração sanitária e não como conhecimento.`,
- pnpic:`Instituída pela Portaria GM/MS nº 971/2006 e ampliada em 2017 e 2018, a PNPIC reúne hoje 29 práticas e dialoga com a Política Nacional de Plantas Medicinais e Fitoterápicos (Portaria GM/MS nº 971/2006; Decreto nº 5.813/2006). Coração do Sertão aderiu à política em 2019, mas não a financia, contradição que está no centro do problema.`,
+ pnpic:`Instituída pela Portaria GM/MS nº 971/2006 e ampliada pelas Portarias GM/MS nº 849/2017 e nº 702/2018, a PNPIC reúne hoje 29 práticas e dialoga com a Política Nacional de Plantas Medicinais e Fitoterápicos (Decreto nº 5.813/2006). Coração do Sertão aderiu à política em 2019, mas não a financia, contradição que está no centro do problema.`,
  medicalizacao:`Tesser (2006), apoiado na crítica de Illich (1975), descreve a medicalização social como expansão do saber biomédico sobre a vida, que reduz a autonomia das pessoas diante do adoecimento e gera demanda contínua aos serviços. Em sentido inverso, o autor propõe valorizar a função curadora das equipes. A queixa dos moradores da Lagoa Seca, para quem no posto “só dão remédio”, e a resistência do corpo clínico às PICs ganham sentido sob essa lente.`,
  epistemologias:`Santos e Meneses (2010) chamam de Epistemologias do Sul o conjunto de saberes produzidos fora do eixo científico ocidental e propõem uma ecologia de saberes, isto é, um diálogo entre conhecimentos sem hierarquia definida de antemão. Nunes e Louvison (2020) levam a ideia para a saúde coletiva sob a forma de uma ecologia de cuidados. É esse o horizonte do plano.`,
  justica:`Fricker (2007) chama de injustiça testemunhal a perda de credibilidade imposta a alguém por preconceito contra quem fala, e de injustiça hermenêutica a ausência de conceitos para nomear uma experiência. Quando o testemunho de Dona Margarida e da comunidade deixa de contar diante do discurso técnico, opera a primeira forma. Usamos a justiça epistêmica como critério para avaliar se o plano é transformador.`,
- visa:`Além de proteger a saúde, a vigilância sanitária cumpre função educativa (LUCCHESE, 2008). A Lei nº 6.437/1977 define infrações e penas, mas prevê a advertência entre elas e determina que a multa considere a capacidade econômica do infrator. Chamamos de vigilância dialógica a atuação que reconhece o contexto cultural e distingue quem cuida no território de quem comercializa produtos sem registro.`,
+ visa:`Além de proteger a saúde, a vigilância sanitária cumpre função educativa (LUCCHESE, 2006). A Lei nº 6.437/1977 define infrações e penas, mas prevê a advertência entre elas e determina que a multa considere a capacidade econômica do infrator. Chamamos de vigilância dialógica a atuação que reconhece o contexto cultural e distingue quem cuida no território de quem comercializa produtos sem registro.`,
  governanca:`Ansell e Gash (2008) definem governança colaborativa como arranjo em que órgãos públicos envolvem atores não estatais em processo decisório coletivo, formal, deliberativo e orientado ao consenso. Para os autores, o êxito depende da história de conflito, dos desequilíbrios de poder, de uma liderança facilitadora e do desenho institucional. No plano, a comissão de PICs no Conselho Local corresponde a esse desenho, e o Ministério Público, ao contrapeso do desequilíbrio.`,
  eps:`Instituída pela Portaria GM/MS nº 198/2004, a Política Nacional de Educação Permanente em Saúde propõe que se aprenda no trabalho, a partir dos problemas do cotidiano. Ceccim (2005) descreve o quadrilátero da formação, que articula ensino, gestão, atenção e controle social. Daí a opção por uma formação em PICs, ética e assédio que tenha as raizeiras entre os formadores.`,
  lide:`Bacellar (2012) diferencia a lide processual, aquilo que está no processo, da lide sociológica, que reúne os interesses e as relações encobertos por ele. Watanabe (2005), por sua vez, contrapõe a cultura da sentença à cultura da pacificação. Aplicada ao caso, a distinção mostra que a notificação sobre frascos sem registro é apenas a face processual de uma disputa mais profunda sobre quem pode cuidar, e é essa disputa que o plano precisa enfrentar.`,
@@ -1993,6 +1995,46 @@ const FERRAMENTA_ABAS=[
  ['Apresentação','Síntese do plano em slides e divisão de falas'],
  ['Entrega 02/12','Roteiro, indicadores, fluxograma e material complementar'],
  ['Relatório','Cronograma com status e geração do relatório em ABNT']];
+
+/* 28/11 (9): referências conferidas por Débora e José Pedro, a partir dos arquivos da pasta do grupo */
+const SEED15_V='s15';
+const CONF_POR='Débora e José Pedro';
+const REFS_CONF=[
+ {titulo:'Lei nº 13.140, de 26 de junho de 2015'},
+ {titulo:'Manual de mediação judicial'},
+ {titulo:'Mediação e arbitragem',set:{nota:'Coleção Saberes do Direito, 53. Traz a diferença entre lide processual e lide sociológica (seção 5).'}},
+ {titulo:'Portaria de Consolidação nº 2, de 28 de setembro de 2017',set:{nota:'A PNPIC está no Anexo XXV e a Política Nacional de Plantas Medicinais e Fitoterápicos no Anexo IV.'}},
+ {titulo:'Medicalização social (II)',set:{url:'https://www.scielo.br/j/icse/a/W4TYpLSPjNRJdfnQVzVhQFF/?lang=pt',acesso:'2026-11-18',doi:'10.1590/S1414-32832006000200006'}},
+ {titulo:'Territórios sustentáveis e saudáveis',set:{subtitulo:'experiências de saúde ambiental territorializadas: experiências e práticas',edicao:'1',nota:'Volume 2. Material complementar da disciplina; usar o cap. 5.'}},
+ {titulo:'Saúde coletiva, território e conflitos ambientais',set:{doi:'10.1590/1413-812320141910.09062014',nota:'Título conferido no PDF do artigo.'}},
+ {titulo:'Decreto nº 10.088, de 5 de novembro de 2019',set:{nota:'A Convenção nº 169 da OIT está no Anexo LXXII.'}},
+ {titulo:'Lei nº 12.288, de 20 de julho de 2010',set:{nota:'Conferida na edição do Senado (2021). A saúde está nos arts. 6º a 8º; os arts. 14 e 15 tratam de ações socioeducacionais e de ação afirmativa, não de saúde.'}}];
+
+/* 28/11 (10): mapa completo, links do material e da ferramenta, Lucchese (2006) no lugar de Lucchese (2008) */
+const SEED16_V='s16';
+const LINK_FERRAMENTA='https://deboralopes-univasf.github.io/painel-caatinga-velha/';
+const LINK_DRIVE='https://drive.google.com/drive/folders/1n6QiPDa_GEOpgF7WoU5tgqsnnUBewk3Z?usp=sharing';
+const MAPA_CAMPOS=['poder','interesse','postura','int','pos','ali','opo','est'];
+
+/* 28/11 (11): lista de referências igual às citações do grupo */
+const SEED17_V='s17';
+const REFS_FORA=['Resolução nº 125, de 29 de novembro de 2010','As necessidades de saúde como conceito estruturante na luta pela integralidade e equidade na atenção em saúde','Portaria de Consolidação nº 2, de 28 de setembro de 2017','Saúde coletiva, território e conflitos ambientais','Mediação na administração pública'];
+for(let i=IMPORT_REFS.length-1;i>=0;i--)if(REFS_FORA.includes(IMPORT_REFS[i].titulo))IMPORT_REFS.splice(i,1);
+const REFS_NOVAS=[
+ {tipo:'livro',autores:'HIRIGOYEN, Marie-France',titulo:'Mal-estar no trabalho',subtitulo:'redefinindo o assédio moral',local:'Rio de Janeiro',editora:'Bertrand Brasil',ano:'2002',c:['assedio'],conferir:true,nota:'Citada no conceito de assédio. Conferir na folha de rosto a editora, o ano e o tradutor.'},
+ {tipo:'artigo',autores:'CRENSHAW, Kimberlé',titulo:'Demarginalizing the intersection of race and sex',subtitulo:'a black feminist critique of antidiscrimination doctrine, feminist theory and antiracist politics',periodico:'University of Chicago Legal Forum',local:'Chicago',volume:'1989',numero:'1',paginas:'139-167',ano:'1989',c:['intersec'],conferir:true,nota:'Texto em que a autora propõe o termo interseccionalidade. Conferir volume e páginas.'},
+ {tipo:'livro',autores:'AKOTIRENE, Carla',titulo:'Interseccionalidade',local:'São Paulo',editora:'Sueli Carneiro; Pólen',ano:'2019',c:['intersec'],conferir:true,nota:'Coleção Feminismos Plurais. Conferir a editora na ficha catalográfica.'},
+ {tipo:'livro',autores:'COLLINS, Patricia Hill\nBILGE, Sirma',titulo:'Interseccionalidade',local:'São Paulo',editora:'Boitempo',ano:'2021',c:['intersec'],conferir:true,nota:'Tradução de Rane Souza. Conferir na ficha catalográfica.'},
+ {tipo:'lei',jur:'BRASIL',titulo:'Lei nº 8.142, de 28 de dezembro de 1990',ementa:'Dispõe sobre a participação da comunidade na gestão do Sistema Único de Saúde (SUS) e sobre as transferências intergovernamentais de recursos financeiros na área da saúde e dá outras providências',pub:'Diário Oficial da União',local:'Brasília, DF',dataPub:'31 dez. 1990',c:['governanca'],conferir:true,nota:'Base do caráter deliberativo do Conselho e da paridade dos usuários (art. 1º, §§ 2º e 4º).'},
+ {tipo:'lei',jur:'BRASIL',titulo:'Lei nº 14.540, de 3 de abril de 2023',ementa:'Institui o Programa de Prevenção e Enfrentamento ao Assédio Sexual e demais Crimes contra a Dignidade Sexual e à Violência Sexual no âmbito da administração pública, direta e indireta, federal, estadual, distrital e municipal',pub:'Diário Oficial da União',local:'Brasília, DF',dataPub:'4 abr. 2023',c:['assedio'],nota:'Data de publicação conferida no portal da Câmara dos Deputados (DOU, Seção 1, 4 abr. 2023, p. 6).'},
+ {tipo:'lei',jur:'BRASIL',titulo:'Decreto nº 5.813, de 22 de junho de 2006',ementa:'Aprova a Política Nacional de Plantas Medicinais e Fitoterápicos e dá outras providências',pub:'Diário Oficial da União',local:'Brasília, DF',dataPub:'23 jun. 2006',c:['pnpic'],conferir:true,nota:'Conferir a data de publicação no DOU.'},
+ {tipo:'lei',jur:'BRASIL. Ministério da Saúde',titulo:'Portaria nº 886, de 20 de abril de 2010',ementa:'Institui a Farmácia Viva no âmbito do Sistema Único de Saúde (SUS)',pub:'Diário Oficial da União',local:'Brasília, DF',dataPub:'',c:['pnpic'],conferir:true,nota:'Número, data e ementa conferidos na Biblioteca Virtual em Saúde; falta a data de publicação no DOU.'},
+ {tipo:'lei',jur:'BRASIL. Ministério da Saúde',titulo:'Portaria nº 992, de 13 de maio de 2009',ementa:'Institui a Política Nacional de Saúde Integral da População Negra',pub:'Diário Oficial da União',local:'Brasília, DF',dataPub:'14 maio 2009',c:['legal'],nota:'Conferida na Biblioteca Virtual em Saúde; publicada no DOU de 14 maio 2009.'},
+ {tipo:'lei',jur:'ORGANIZAÇÃO INTERNACIONAL DO TRABALHO',titulo:'Convenção nº 190, de 21 de junho de 2019',ementa:'Convenção sobre a eliminação da violência e do assédio no mundo do trabalho',pub:'OIT',local:'Genebra',dataPub:'21 jun. 2019',c:['assedio'],conferir:true,nota:'Ainda não ratificada pelo Brasil; citada como referência.'}];
+REFS_NOVAS.forEach(r=>IMPORT_REFS.push(r));
+const FONTES_FIX=[['Santos e Meneses (2009)','Santos e Meneses (2010)'],['Lei 6.437/77; literatura a localizar.','Lucchese (2006); Lei nº 6.437/1977.']];
+const PNPIC_OLD='Instituída pela Portaria GM/MS nº 971/2006 e ampliada em 2017 e 2018, a PNPIC reúne hoje 29 práticas e dialoga com a Política Nacional de Plantas Medicinais e Fitoterápicos (Portaria GM/MS nº 971/2006; Decreto nº 5.813/2006).';
+const PNPIC_NEW='Instituída pela Portaria GM/MS nº 971/2006 e ampliada pelas Portarias GM/MS nº 849/2017 e nº 702/2018, a PNPIC reúne hoje 29 práticas e dialoga com a Política Nacional de Plantas Medicinais e Fitoterápicos (Decreto nº 5.813/2006).';
 /* ---------- estado ---------- */
 const KEY='painel-caatinga-velha-v1';
 let S={mapa:{},banca:{},conc:{},extra:{},rel:{},papeis:{},crono:{},entregas:{},refs:{},planos:{},versoes:{},fatos:{},apres:{},rot:{},ind:{}};
@@ -2069,6 +2111,9 @@ async function pull(){ if(!WEB||document.hidden)return;
     if(firstPull&&(R.meta&&R.meta.seed12)!==SEED12_V){seed12(true,R);queue.set('meta/seed12',SEED12_V)}
     if(firstPull&&(R.meta&&R.meta.seed13)!==SEED13_V){seed13(true);queue.set('meta/seed13',SEED13_V)}
     if(firstPull&&(R.meta&&R.meta.seed14)!==SEED14_V){seed14(true);queue.set('meta/seed14',SEED14_V)}
+    if(firstPull&&(R.meta&&R.meta.seed15)!==SEED15_V){seed15(true);queue.set('meta/seed15',SEED15_V)}
+    if(firstPull&&(R.meta&&R.meta.seed16)!==SEED16_V){seed16(true);queue.set('meta/seed16',SEED16_V)}
+    if(firstPull&&(R.meta&&R.meta.seed17)!==SEED17_V){seed17(true);queue.set('meta/seed17',SEED17_V)}
     for(const k in R.banca||{}) if(!pending('banca/'+k)) S.banca[k]=R.banca[k];
     const before=Object.keys(S.extra).sort().join(), ex={};
     for(const id in R.extra||{}) ex[id]=pending('extra/'+id)?S.extra[id]:R.extra[id];
@@ -2427,6 +2472,7 @@ const RF=[
  ['doi','DOI','livro capitulo artigo','text','10.1590/...'],
  ['url','Endereço na internet (se a obra foi consultada on-line)','*','text','https://'],
  ['acesso','Data de acesso','*','date',''],
+ ['confPor','Conferida por','*','text','ex.: Débora e José Pedro'],
  ['conferir','Ainda precisa ser conferida na fonte original','*','check']];
 const pick=(v,t)=>v&&typeof v==='object'&&!Array.isArray(v)?(v[t]!==undefined?v[t]:v._):v;
 function abntName(n){n=String(n||'').trim().replace(/\s+/g,' ');if(!n)return '';
@@ -2446,7 +2492,7 @@ function abnt(r){r=r||{};const t=k=>esc(String(r[k]||'').trim());
  const ON=r.url?` Disponível em: ${t('url')}. Acesso em: ${fmtAcesso(r.acesso)||'[data de acesso]'}.`:'';
  const DOI=r.doi?` DOI: ${t('doi')}.`:'';let s='';
  switch(r.tipo){
-  case 'capitulo':{const O=fmtAut(r.orgs,false).replace(/\.$/,'');
+  case 'capitulo':{const O=fmtAut(r.orgs,false).replace(/(^|[^ A-ZÀ-Ý])\.$/,'$1');
    s=`${A} ${tit}. In: ${O?O+' (org.). ':''}<b>${t('livro')||'[título do livro]'}</b>. ${E}${imp(t('local'),t('editora'),t('ano'))}.${r.paginas?' p. '+t('paginas')+'.':''}${DOI}${ON}`;break}
   case 'artigo':s=`${A} ${A?tit:upFirst(tit)}. <b>${t('periodico')||'[revista]'}</b>, ${[t('local'),r.volume?'v. '+t('volume'):'',r.numero?'n. '+t('numero'):'',r.paginas?(/^e\d/i.test(String(r.paginas).trim())?t('paginas'):'p. '+t('paginas')):'',t('ano')||'[s. d.]'].filter(Boolean).join(', ')}.${DOI}${ON}`;break;
   case 'lei':s=`${esc(String(r.jur||'BRASIL').trim()).replace(/\.?$/,'.')} ${t('titulo')}. ${r.ementa?t('ementa').replace(/\.?$/,'. '):''}${r.pub?'<b>'+t('pub')+'</b>':''}${[t('local'),t('dataPub')].filter(Boolean).map(x=>', '+x).join('')}.${ON}`;break;
@@ -2551,7 +2597,7 @@ function drawImport(){const b=$('#rfImport');if(!b)return;const n=importPending(
 $('#rfImport').addEventListener('click',e=>{const b=e.currentTarget,pend=importPending();if(!pend.length)return;
  twoStep(b,()=>{const lim=allConc().find(k=>/limites de atua/.test(norm(k.nome)));let me='';try{me=localStorage.getItem('painel-eu')||''}catch(x){}
   pend.forEach((r,i)=>{const o=clone(r);const cs={};(o.c||[]).forEach(id=>{const real=id==='@limites'?(lim&&lim.id):id;if(real)cs[real]=true});delete o.c;
-   o.conceitos=cs;o.criado=todayISO();o.por=me;o.lidos={};o.acesso=o.acesso||'';o.importado=IMPORT_V;setPut('refs/'+IMPORT_V+'-'+String(IMPORT_REFS.indexOf(r)+1).padStart(2,'0'),o)});
+   o.conceitos=cs;o.criado=todayISO();o.por=me;o.lidos={};o.acesso=o.acesso||'';o.importado=IMPORT_V;setPut('refs/'+IMPORT_V+'-t'+uid(),o)});
   drawRefs();updateConcRefs();progress();toast(pend.length+' referências importadas. As marcadas “A conferir” precisam ser checadas.')},'Confirmar: importar '+pend.length+' referências')});
 function concName(id){const k=allConc().find(x=>x.id===id);return k?k.nome:''}
 function drawRefFilter(){const s=$('#rcf'),v=s.value;s.innerHTML='<option value="">Todos os conceitos</option><option value="@conferir" '+(v==='@conferir'?'selected':'')+'>Só as que faltam conferir</option>'+allConc().map(k=>`<option value="${k.id}" ${k.id===v?'selected':''}>${esc(k.nome)}</option>`).join('')}
@@ -2562,7 +2608,7 @@ function drawRefs(){const q=norm($('#rq').value.trim()),cf=$('#rcf').value,ms=me
   return `<article class="card ref">${r.conferir?'<span class="pill warn">A conferir</span>':''}<p class="abnt">${abnt(r)}</p>
   ${cs.length?`<div class="chips">${cs.map(n=>`<span class="cchip">${esc(n)}</span>`).join('')}</div>`:''}
   ${r.nota?`<p class="nota">${esc(r.nota)}</p>`:''}
-  <div class="rmeta"><span>${by?'Adicionada por '+esc(by.nome):'Adicionada'}${r.criado?' em '+fmtD(r.criado):''}</span>${r.arquivo?`<span>Arquivo: ${esc(r.arquivo.nome)} · ${(r.arquivo.tam/1048576).toFixed(1)} MB</span>`:''}
+  <div class="rmeta"><span>${by?'Adicionada por '+esc(by.nome):'Adicionada'}${r.criado?' em '+fmtD(r.criado):''}</span>${r.confPor&&!r.conferir?`<span>Conferida por ${esc(r.confPor)}</span>`:''}${r.arquivo?`<span>Arquivo: ${esc(r.arquivo.nome)} · ${(r.arquivo.tam/1048576).toFixed(1)} MB</span>`:''}
    <span class="lidos">Lido por: ${ms.map(m=>`<button type="button" class="lido" data-lido="${id}|${m.id}" aria-pressed="${!!(r.lidos||{})[m.id]}">${esc(m.nome)}</button>`).join('')}</span></div>
   <div class="toolbar">${r.arquivo?`<button class="btn primary" type="button" data-open="${id}">${/\.(pdf|png|jpe?g)$/i.test(r.arquivo.nome||'')||/pdf|image/.test(r.arquivo.tipo||'')?'Abrir arquivo':'Baixar arquivo'}</button>`:''}${r.link?`<a class="btn${r.arquivo?'':' primary'}" href="${esc(r.link)}" target="_blank" rel="noopener">Abrir link</a>`:''}
    <button class="btn" type="button" data-rcopy="${id}">Copiar referência</button><button class="btn" type="button" data-redit="${id}">Editar</button><button class="btn" type="button" data-rdel="${id}">Remover</button></div></article>`}).join('');
@@ -2983,39 +3029,90 @@ function seed14(web){if(!S.rot)S.rot={};const inf=S.rot.info||(S.rot.info={});
  const it='Descrição da ferramenta de apoio (Painel do Caso Caatinga Velha)';if(!String(inf.material||'').includes(it)){inf.material=String(inf.material||'').replace(/\n?$/,'\n')+it;if(web)queue.set('rot/info/material',inf.material)}
  if(web){syncBound();entStatus()}}
 
+function seed15(web){const q=(p,v)=>{if(web)queue.set(p,v)};
+ const all=Object.entries(S.refs||{}).filter(([,r])=>r&&r.titulo);
+ REFS_CONF.forEach(c=>{const hit=all.find(([,r])=>norm(r.titulo)===norm(c.titulo)||norm(r.titulo).startsWith(norm(c.titulo)+':'));if(!hit)return;const [id,r]=hit;
+  r.conferir=false;r.confPor=CONF_POR;Object.assign(r,c.set||{});q('refs/'+id,r)});
+ if(web){drawRefs();updateConcRefs();progress()}}
+
+function seed16(web){const q=(p,v)=>{if(web)queue.set(p,v)};
+ /* mapa: só preenche o que está vazio, sem mexer no que o grupo já classificou */
+ MA.forEach(a=>{const sd=MAPA_SEED[a.id];if(!sd)return;const x=m(a.id);let ch=false;MAPA_CAMPOS.forEach(f=>{if(!String(x[f]||'').trim()&&sd[f]){x[f]=sd[f];ch=true}});if(ch)q('mapa/'+a.id,x)});
+ /* links */
+ if(!S.rot)S.rot={};const inf=S.rot.info||(S.rot.info={});
+ if(!String(inf.ferramentaLink||'').trim()){inf.ferramentaLink=LINK_FERRAMENTA;q('rot/info/ferramentaLink',LINK_FERRAMENTA)}
+ const mt=String(inf.material||'');const mt2=mt.replace(/^Link da pasta do Google Drive com o material complementar \(a gerar\)$/m,'Pasta do Google Drive com o material complementar: '+LINK_DRIVE);
+ if(mt2!==mt){inf.material=mt2;q('rot/info/material',mt2)}else if(!mt.includes(LINK_DRIVE)){inf.material='Pasta do Google Drive com o material complementar: '+LINK_DRIVE+'\n'+mt;q('rot/info/material',inf.material)}
+ if(!String(inf.material).includes('Painel do Caso Caatinga Velha: '+LINK_FERRAMENTA)){inf.material=inf.material.replace('Descrição da ferramenta de apoio (Painel do Caso Caatinga Velha)','Descrição da ferramenta de apoio (Painel do Caso Caatinga Velha: '+LINK_FERRAMENTA+')');q('rot/info/material',inf.material)}
+ /* Lucchese: troca a obra e a citação */
+ const lr=IMPORT_REFS.find(r=>r.titulo==='A vigilância sanitária no Sistema Único de Saúde');
+ const hit=Object.entries(S.refs||{}).find(([,r])=>r&&norm(r.titulo||'')===norm('Globalização e regulação sanitária'));
+ if(hit&&lr){const [id,r]=hit;const o=Object.assign({},r);['subtitulo','autores','titulo','local','editora','ano','nota','tipo'].forEach(k=>delete o[k]);
+  const n=clone(lr);const lim=allConc().find(k=>/limites de atua/.test(norm(k.nome)));const cs={};(n.c||[]).forEach(c=>{const real=c==='@limites'?(lim&&lim.id):c;if(real)cs[real]=true});delete n.c;
+  Object.assign(o,n,{conceitos:Object.assign({},r.conceitos||{},cs),conferir:false,confPor:CONF_POR});S.refs[id]=o;q('refs/'+id,o)}
+ const fix=v=>typeof v==='string'?v.split('LUCCHESE, 2008').join('LUCCHESE, 2006').split('Lucchese, 2008').join('Lucchese, 2006').split('Lucchese (2008)').join('Lucchese (2006)'):v;
+ for(const [id,c] of Object.entries(S.conc||{}))for(const f of ['sintese','pq','fontes']){const v=c&&c[f];const v2=fix(v);if(v2!==v){c[f]=v2;q('conc/'+id+'/'+f,v2)}}
+ for(const [k,v] of Object.entries(S.banca||{})){const v2=fix(v);if(v2!==v){S.banca[k]=v2;q('banca/'+k,v2)}}
+ for(const [id,x] of Object.entries(S.planos||{})){const v=x&&x.texto;const v2=fix(v);if(v2!==v){x.texto=v2;q('planos/'+id+'/texto',v2)}}
+ for(const k of ['solucao','material','ferramenta']){const v=inf[k];const v2=fix(v);if(v2!==v){inf[k]=v2;q('rot/info/'+k,v2)}}
+ if(web){refresh(true);syncBound();drawRefs();updateConcRefs();drawEntrega();progress()}}
+
+function seed17(web){const q=(p,v)=>{if(web)queue.set(p,v)};if(!S.refs)S.refs={};
+ const all=Object.entries(S.refs).filter(([,r])=>r&&r.titulo);const byT=t=>all.find(([,r])=>norm(r.titulo)===norm(t)||norm(r.titulo).startsWith(norm(t)+':'));
+ /* guarda e remove as que não são citadas em nenhum texto do grupo */
+ const bk={};REFS_FORA.forEach(t=>{const h=byT(t);if(h){bk[h[0]]=clone(h[1]);delete S.refs[h[0]];q('refs/'+h[0],null)}});
+ if(web)queue.set('backup/refs-removidas-28-11',{quando:new Date().toISOString(),refs:bk});else S.backupRefs=bk;
+ /* título do Tesser sem o subtítulo repetido */
+ const ts=byT('Medicalização social (II)');if(ts&&ts[1].titulo!=='Medicalização social (II)'){ts[1].titulo='Medicalização social (II)';q('refs/'+ts[0]+'/titulo',ts[1].titulo)}
+ /* acrescenta as citadas que faltavam */
+ const lim=allConc().find(k=>/limites de atua/.test(norm(k.nome)));
+ REFS_NOVAS.forEach(r=>{if(byT(r.titulo)&&(r.autores?norm(byT(r.titulo)[1].autores||'')===norm(r.autores):true))return;
+  const o=clone(r);const cs={};(o.c||[]).forEach(id=>{const real=id==='@limites'?(lim&&lim.id):id;if(real)cs[real]=true});delete o.c;
+  Object.assign(o,{conceitos:cs,criado:todayISO(),por:'',lidos:{},acesso:'',importado:IMPORT_V});if(!o.conferir)o.confPor=CONF_POR;
+  const id=IMPORT_V+'-n'+uid();S.refs[id]=o;q('refs/'+id,o)});
+ /* fontes e citação da PNPIC */
+ for(const [id,c] of Object.entries(S.conc||{})){if(!c)continue;for(const f of ['fontes','sintese']){let v=c[f];if(typeof v!=='string')continue;const v0=v;FONTES_FIX.forEach(([a,b])=>{v=v.split(a).join(b)});v=v.split(PNPIC_OLD).join(PNPIC_NEW);if(v!==v0){c[f]=v;q('conc/'+id+'/'+f,v)}}}
+ if(web){drawRefs();updateConcRefs();drawEntrega();progress()}}
+
 /* material complementar: o que o painel tem e o roteiro não usa */
-function matHTML(){const F='font-family:Times New Roman,Times,serif;color:#000',P='font-size:12pt;line-height:1.5;margin:0 0 6pt;text-align:justify';const ano=new Date().getFullYear();
+function matHTML(only){const want=k=>!only||only===k;const F='font-family:Times New Roman,Times,serif;color:#000',P='font-size:12pt;line-height:1.5;margin:0 0 6pt;text-align:justify';const ano=new Date().getFullYear();
  const TH='text-align:left;font-weight:bold;vertical-align:bottom;padding:3pt 4pt;border-top:1.5pt solid #000;border-bottom:.75pt solid #000';
  const TD=l=>`text-align:left;vertical-align:top;padding:3pt 4pt;border-bottom:${l?'1.5pt solid #000':'.5pt solid #BFBFBF'}`;
  let fig=0,qd=0,n=0;
  const tbl=(head,rows,w)=>`<table style="border-collapse:collapse;width:100%;table-layout:fixed;font-size:9.5pt;line-height:1.25"><colgroup>${w.map(x=>`<col style="width:${x}">`).join('')}</colgroup><thead><tr>${head.map(h=>`<th style="${TH}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${r.map(c=>`<td style="${TD(i===rows.length-1)}">${esc(c||'')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
  const quadro=(t,h,r,w)=>`<p style="font-size:10pt;margin:8pt 0 4pt"><b>Quadro ${++qd}</b> – ${esc(t)}</p>${tbl(h,r,w)}<p style="font-size:10pt;margin:3pt 0 12pt">Fonte: Elaborado pelo grupo (${ano}).</p>`;
- const H=t=>`<h2 style="font-size:12pt;font-weight:bold;margin:0 0 8pt;page-break-before:always;break-before:page">${++n} ${esc(t.toUpperCase())}</h2>`;
+ const H=t=>`${n++?'<div style="page-break-before:always;break-before:page"></div>':''}<p style="font-size:10pt;margin:0 0 14pt;color:#333">Gestão de Conflitos · Caso Caatinga Velha · Equipe ${esc((S.rel||{}).grupo||'03')} · Material complementar</p><h2 style="font-size:12pt;font-weight:bold;margin:0 0 8pt">${esc(t.toUpperCase())}</h2>`;
  const intro=t=>`<p style="${P}">${esc(t)}</p>`;
  const POST={fav:'Favorável',amb:'Ambivalente',con:'Contrária'};
  const r=S.rel||{};const nomes=members().map(p=>p.nome).join(', ');
- let s=`<div style="${F}"><div style="text-align:center;padding-top:4cm"><p style="font-size:12pt;font-weight:bold;text-transform:uppercase;margin:0 0 6pt">${esc(DISC)}</p><p style="font-size:12pt;margin:0 0 3cm">${esc(CASO)}</p>
- <p style="font-size:14pt;font-weight:bold;text-transform:uppercase;margin:0 0 8pt">Material complementar</p><p style="font-size:12pt;margin:0 0 3cm">Plano de Mediação e Governança Colaborativa das PICs em Caatinga Velha</p>
- <p style="font-size:12pt;margin:0 0 4pt">Equipe ${esc(r.grupo||'03')}</p><p style="font-size:12pt;margin:0 0 3cm">${esc(nomes)}</p><p style="font-size:12pt">${ano}</p></div>`;
- s+=`<h2 style="font-size:12pt;font-weight:bold;margin:0 0 8pt;page-break-before:always;break-before:page">SUMÁRIO</h2><p style="${P}">1 Mapa de atores<br>2 Fluxograma da mediação<br>3 Planilha de indicadores<br>4 Linha do tempo do conflito<br>5 Perguntas e respostas sobre a proposta<br>6 Siglas e termos<br>7 A ferramenta de apoio</p><p style="${P}">A síntese do plano em 13 slides segue em arquivo próprio, na mesma pasta.</p>`;
+ let s=`<div style="${F}">`;
  const cls=MA.filter(placed);
- s+=H('Mapa de atores')+intro('Classificação dos atores do caso por poder e interesse (MENDELOW, 1991), com a postura de cada um diante das PICs e a estratégia de mediação prevista no plano.')
+ const COR={fav:'#2563A8',amb:'#6B7280',con:'#C2571A'},SIM={fav:'▲',amb:'●',con:'▼'},LV=['alto','médio','baixo'],IV=['baixo','médio','alto'];
+ const chip=a=>{const x=m(a.id);return `<span style="display:inline-block;margin:0 3pt 4pt 0;padding:2pt 5pt;border:.5pt solid #BFBFBF;border-left:3pt solid ${COR[x.postura]||'#BFBFBF'};font-size:9pt;white-space:nowrap">${SIM[x.postura]||''} ${esc(a.curto)}</span>`};
+ const cel=(p,i)=>{const xs=cls.filter(a=>m(a.id).poder===p&&m(a.id).interesse===i);const q=QUAD[(p==='médio'?'':p)+'-'+(i==='médio'?'':i)];return `<td style="vertical-align:top;border:.75pt solid #fff;background:#EEF0EC;padding:5pt;height:2.6cm;width:30%">${xs.map(chip).join('')}${q?`<div style="font-size:8pt;color:#555;text-align:right;margin-top:2pt">${q}</div>`:''}</td>`};
+ const semCl=MA.filter(a=>!placed(a));
+ const visual=()=>`<p style="font-size:10pt;margin:8pt 0 4pt"><b>Figura ${++fig}</b> – Matriz poder × interesse dos atores do caso</p><table style="border-collapse:collapse;width:100%;table-layout:fixed;font-family:Times New Roman,Times,serif"><tr><td style="width:10%"></td>${IV.map(i=>`<td style="font-size:9.5pt;font-weight:bold;text-align:center;padding:3pt">Interesse ${i}</td>`).join('')}</tr>${LV.map(p=>`<tr><td style="font-size:9.5pt;font-weight:bold;vertical-align:middle;padding-right:4pt">Poder ${p}</td>${IV.map(i=>cel(p,i)).join('')}</tr>`).join('')}</table>
+ <p style="font-size:9pt;margin:4pt 0 2pt">${['fav','amb','con'].map(k=>`<span style="display:inline-block;margin-right:10pt;padding-left:4pt;border-left:3pt solid ${COR[k]}">${SIM[k]} ${({fav:'favorável',amb:'ambivalente',con:'contrária'})[k]} às PICs</span>`).join('')}</p>${semCl.length?`<p style="font-size:9pt;margin:2pt 0">Ainda sem classificação: ${semCl.map(a=>esc(a.curto)).join(', ')}.</p>`:''}<p style="font-size:10pt;margin:3pt 0 12pt">Fonte: Elaborado pelo grupo (${ano}), com base em Mendelow (1991).</p>`;
+ if(want('mapa'))s+=H('Mapa de atores')+intro('Classificação dos atores do caso por poder e interesse (MENDELOW, 1991), com a postura de cada um diante das PICs e a estratégia de mediação prevista no plano.')+visual()
   +quadro('Matriz poder × interesse e estratégia por ator',['Ator','Poder','Interesse','Postura','Interesse real','Estratégia'],cls.map(a=>{const x=m(a.id);return [a.curto,x.poder,x.interesse,POST[x.postura]||'',x.int,x.est]}),['13%','8%','9%','11%','27%','32%'])
   +quadro('Alianças e oposições',['Ator','Aliados','Opositores'],cls.map(a=>[a.curto,m(a.id).ali,m(a.id).opo]),['16%','42%','42%']);
- s+=H('Fluxograma da mediação')+intro('O assédio segue a trilha da proteção, fora da mediação, porque não há isonomia entre vítima e acusado. O caso de Dona Margarida segue para a mesa de mediação, convocada pelo Conselho Local, com o Ministério Público como garantidor.')
+ if(want('fluxo'))s+=H('Fluxograma da mediação')+intro('O assédio segue a trilha da proteção, fora da mediação, porque não há isonomia entre vítima e acusado. O caso de Dona Margarida segue para a mesa de mediação, convocada pelo Conselho Local, com o Ministério Público como garantidor.')
   +`<p style="font-size:10pt;margin:8pt 0 4pt"><b>Figura ${++fig}</b> – Fluxograma da mediação em duas trilhas</p><div style="max-width:15cm;margin:0 auto">${FLUXO_SVG}</div><p style="font-size:10pt;margin:3pt 0 12pt">Fonte: Elaborado pelo grupo (${ano}).</p>`;
- s+=H('Planilha de indicadores')+intro('Cada indicador parte de um dado do caso ou do Anexo A. As metas são propostas do grupo, a pactuar na comissão de PICs do Conselho Local.')
+ if(want('ind'))s+=H('Planilha de indicadores')+intro('Cada indicador parte de um dado do caso ou do Anexo A. As metas são propostas do grupo, a pactuar na comissão de PICs do Conselho Local.')
   +quadro('Indicadores de monitoramento do plano',['Indicador','Ponto de partida','Meta','Periodicidade','Prazo','Fonte','Responsável'],indList().map(([,x])=>[x.ind,x.base,x.meta,x.per,x.prazo,x.fonte,x.resp]),['20%','15%','17%','11%','10%','13%','14%']);
- s+=H('Linha do tempo do conflito')+intro('Sinais acumulados ao longo de doze meses, até o fato novo do Anexo A.')
+ if(want('tl'))s+=H('Linha do tempo do conflito')+intro('Sinais acumulados ao longo de doze meses, até o fato novo do Anexo A.')
   +quadro('Linha do tempo do caso',['Quando','O que aconteceu'],TL.map(t=>[t[0],t[1]]),['15%','85%']);
- s+=H('Perguntas e respostas sobre a proposta')+intro('Perguntas formuladas a partir da posição de cada ator do caso, com a resposta do grupo à luz do plano.');
- BANCA.forEach(b=>{s+=`<p style="font-size:12pt;font-weight:bold;margin:12pt 0 4pt;page-break-after:avoid">${esc(b.papel)}</p>`;b.qs.forEach((qq,i)=>{const a=String(S.banca[b.id+'-'+i]||'').trim();s+=`<p style="${P};page-break-after:avoid"><b>Pergunta:</b> ${esc(qq)}</p>${a?a.split(/\n+/).map(x=>`<p style="${P};text-indent:1.25cm">${esc(x)}</p>`).join(''):`<p style="${P};color:#888">(sem resposta registrada)</p>`}`})});
- s+=H('Siglas e termos')+quadro('Siglas',['Sigla','Significado'],SIGLAS.map(x=>[x[0],x[1]]),['18%','82%'])+quadro('Termos',['Termo','Significado'],TERMOS.map(x=>[x[0],x[1]]),['24%','76%']);
+ if(want('qa')){s+=H('Perguntas e respostas sobre a proposta')+intro('Perguntas formuladas a partir da posição de cada ator do caso, com a resposta do grupo à luz do plano.');
+ BANCA.forEach(b=>{s+=`<p style="font-size:12pt;font-weight:bold;margin:12pt 0 4pt;page-break-after:avoid">${esc(b.papel)}</p>`;b.qs.forEach((qq,i)=>{const a=String(S.banca[b.id+'-'+i]||'').trim();s+=`<p style="${P};page-break-after:avoid"><b>Pergunta:</b> ${esc(qq)}</p>${a?a.split(/\n+/).map(x=>`<p style="${P};text-indent:1.25cm">${esc(x)}</p>`).join(''):`<p style="${P};color:#888">(sem resposta registrada)</p>`}`})});}
+ if(want('siglas'))s+=H('Siglas e termos')+quadro('Siglas',['Sigla','Significado'],SIGLAS.map(x=>[x[0],x[1]]),['18%','82%'])+quadro('Termos',['Termo','Significado'],TERMOS.map(x=>[x[0],x[1]]),['24%','76%']);
  const ft=String(rotInfo().ferramenta||'').trim();
- if(ft)s+=H('A ferramenta de apoio')+ft.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p style="${P};text-indent:1.25cm">${esc(x)}</p>`).join('')
+ const lk=String(rotInfo().ferramentaLink||'').trim();
+ if(ft&&want('ferramenta'))s+=H('A ferramenta de apoio')+(lk?`<p style="${P}"><b>Acesso à ferramenta:</b> <a href="${esc(lk)}" style="color:#000">${esc(lk)}</a></p>`:'')+ft.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p style="${P};text-indent:1.25cm">${esc(x)}</p>`).join('')
   +quadro('Abas do Painel do Caso Caatinga Velha e sua função',['Aba','Função'],FERRAMENTA_ABAS,['38%','62%']);
  return s+'</div>'}
-$('#matPrint').addEventListener('click',()=>{$('#printArea').innerHTML=matHTML();try{window.print()}catch(e){toast('A impressão não abriu. Use o endereço do painel no GitHub.')}});
+const MAT_PARTES=[['mapa','Mapa de atores'],['fluxo','Fluxograma'],['ind','Indicadores'],['tl','Linha do tempo'],['qa','Perguntas e respostas'],['siglas','Siglas e termos'],['ferramenta','Ferramenta de apoio']];
+$('#matBtns').innerHTML=MAT_PARTES.map(([k,t])=>`<button class="btn" type="button" data-mat="${k}">${t}</button>`).join('');
+$('#matBtns').addEventListener('click',e=>{const b=e.target.closest('[data-mat]');if(!b)return;$('#printArea').innerHTML=matHTML(b.dataset.mat);try{window.print()}catch(x){toast('A impressão não abriu. Use o endereço do painel no GitHub.')}});
 
 /* contagens da página inicial */
 function homeCounts(){const s=(id,t)=>{const e=document.getElementById(id);if(e)e.textContent=t};
@@ -3062,6 +3159,9 @@ if(!CONFIG.dbUrl&&S.seed11!==SEED11_V){seed11(false);S.seed11=SEED11_V;saveLocal
 if(!CONFIG.dbUrl&&S.seed12!==SEED12_V){seed12(false);S.seed12=SEED12_V;saveLocal()}
 if(!CONFIG.dbUrl&&S.seed13!==SEED13_V){seed13(false);S.seed13=SEED13_V;saveLocal()}
 if(!CONFIG.dbUrl&&S.seed14!==SEED14_V){seed14(false);S.seed14=SEED14_V;saveLocal()}
+if(!CONFIG.dbUrl&&S.seed15!==SEED15_V){seed15(false);S.seed15=SEED15_V;saveLocal()}
+if(!CONFIG.dbUrl&&S.seed16!==SEED16_V){seed16(false);S.seed16=SEED16_V;saveLocal()}
+if(!CONFIG.dbUrl&&S.seed17!==SEED17_V){seed17(false);S.seed17=SEED17_V;saveLocal()}
 drawSecs();drawRelEdit();drawEntregas();renderPreview();drawRefs();updateHero();
 drawPlanos();drawApres();drawTL();drawHist();drawMM();homeCounts();justState();drawEntrega();drawInd();
 drawGroups();drawActors();drawSig();drawForms();drawMatrix();drawConc();showQ();drawBTable();progress();route();
