@@ -546,7 +546,7 @@ textarea.big{min-height:130px}
 
 .fluxo{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
 .indc{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
-.fxsplit{grid-template-columns:minmax(0,1fr) 380px}.insplit{grid-template-columns:minmax(0,1fr) 420px}.fxaside,.inaside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;flex-direction:column;flex-wrap:nowrap}.inaside .mrow{display:flex!important;flex-direction:column;gap:8px}.inaside .mrow>*{width:100%!important;flex:none!important}.inaside .mrow>span:empty{display:none}.inaside .ahead{flex-wrap:wrap;row-gap:6px}.inaside .ahead b{flex:1 1 calc(100% - 40px);line-height:1.3}.inaside .ahead .toolbar{flex:1 1 100%;justify-content:flex-end}@media (max-width:980px){.fxsplit,.insplit{grid-template-columns:minmax(0,1fr)}.fxaside,.inaside{position:static;max-height:none}}.indprev{overflow-x:auto;padding:14px}.indprev table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}.indprev th{text-align:left;border-top:2px solid var(--ink,#1d2622);border-bottom:1px solid var(--ink,#1d2622);padding:6px 8px;vertical-align:bottom}.indprev td{padding:6px 8px;border-bottom:1px solid var(--line,#d9ddd9);vertical-align:top}.indprev tr:last-child td{border-bottom:2px solid var(--ink,#1d2622)}
+.fxsplit{grid-template-columns:minmax(0,1fr) 380px}.insplit{grid-template-columns:minmax(0,1fr) 420px}.fxaside,.inaside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;flex-direction:column;flex-wrap:nowrap}.inaside .mrow{display:flex!important;flex-direction:column;gap:8px}.inaside .mrow>*{width:100%!important;flex:none!important}.inaside .mrow>span:empty{display:none}.inaside .ahead{flex-wrap:wrap;row-gap:6px}.inaside .ahead b{flex:1 1 calc(100% - 40px);line-height:1.3}.inaside .ahead .toolbar{flex:1 1 100%;justify-content:flex-end}@media (max-width:980px){.fxsplit,.insplit{grid-template-columns:minmax(0,1fr)}.fxaside,.inaside{position:static;max-height:none}}.flxc{border:1px solid var(--line,#d9ddd9);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;background:#fff}.flxc .ahead b{font-size:14px;line-height:1.3}.indprev{overflow-x:auto;padding:14px}.indprev table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}.indprev th{text-align:left;border-top:2px solid var(--ink,#1d2622);border-bottom:1px solid var(--ink,#1d2622);padding:6px 8px;vertical-align:bottom}.indprev td{padding:6px 8px;border-bottom:1px solid var(--line,#d9ddd9);vertical-align:top}.indprev tr:last-child td{border-bottom:2px solid var(--ink,#1d2622)}
 </style>
 </head>
 <body>
@@ -732,16 +732,13 @@ textarea.big{min-height:130px}
 
 <section class="view" id="v-fluxograma"><div class="inner">
   <div class="sechead"><div><div class="kicker">Preencher</div><h2>Fluxograma de mediação</h2></div><p>As duas trilhas do plano: proteção para o assédio e mesa de mediação para o caso de Dona Margarida. A imagem é desenhada pelo painel a partir dos campos e entra no material complementar e no Anexo C do Relatório Final.</p></div>
-        <p class="muted" style="margin:0 0 10px">A imagem muda enquanto vocês escrevem. Em cada trilha, uma etapa por linha; o detalhe vem depois de uma barra vertical: <code>Título | detalhe</code>.</p>
+        <p class="muted" style="margin:0 0 10px">A imagem muda enquanto vocês escrevem. Acrescentem, removam e reposicionem caixas nos cartões ao lado.</p>
   <div class="split rev fxsplit">
     <div><div class="fluxo" id="fluxo"></div><div class="toolbar" style="margin-top:8px"><button class="btn" id="fluxoPrint" type="button">Imprimir o fluxograma</button></div></div>
     <div class="aside fxaside"><div class="card"><div class="kicker" style="margin-bottom:8px">Editar o fluxograma</div><div class="stack" id="fluxoEd" style="gap:10px">
-          <div class="stack" style="gap:10px"><label class="f">Caixa do topo<input type="text" id="fx-tt" data-p="rot/fluxo/topoT"></label><label class="f">Linha de baixo do topo<input type="text" id="fx-ts" data-p="rot/fluxo/topoS"></label></div>
-          <div class="stack" style="gap:10px"><label class="f">Trilha 1: nome<input type="text" id="fx-1n" data-p="rot/fluxo/t1Nome"></label><label class="f">Trilha 1: subtítulo<input type="text" id="fx-1s" data-p="rot/fluxo/t1Sub"></label></div>
-          <label class="f">Trilha 1: etapas, uma por linha<textarea id="fx-1p" data-p="rot/fluxo/t1Passos" style="min-height:130px"></textarea></label>
-          <div class="stack" style="gap:10px"><label class="f">Trilha 2: nome<input type="text" id="fx-2n" data-p="rot/fluxo/t2Nome"></label><label class="f">Trilha 2: subtítulo<input type="text" id="fx-2s" data-p="rot/fluxo/t2Sub"></label></div>
-          <label class="f">Trilha 2: etapas, uma por linha<textarea id="fx-2p" data-p="rot/fluxo/t2Passos" style="min-height:130px"></textarea></label>
-          <div class="stack" style="gap:10px"><label class="f">Caixa final<input type="text" id="fx-bt" data-p="rot/fluxo/baseT"></label><label class="f">Detalhe da caixa final<input type="text" id="fx-bs" data-p="rot/fluxo/baseS"></label></div>
+          <p class="muted" style="margin:0">Cada cartão é uma caixa. “Fica abaixo de” escolhe a caixa de cima (a seta sai dela); “Também recebe seta de” junta duas trilhas numa caixa só. As setas ← → mudam a ordem entre caixas do mesmo nível.</p>
+          <div class="stack" id="flxList" style="gap:10px"></div>
+          <div class="toolbar" style="flex-wrap:wrap"><button class="btn primary" id="flxAdd" type="button">Adicionar caixa no topo</button></div>
           <label class="f">Nota de rodapé (prazos)<input type="text" id="fx-nt" data-p="rot/fluxo/nota"></label>
           <div class="toolbar"><button class="btn" id="fluxoReset" type="button">Voltar ao fluxograma original</button></div>
         </div></div></div>
@@ -2130,9 +2127,54 @@ const REFS_LIDAS=[
  {tipo:'tese',autores:'REIS, Mariana Sant’Angelo',titulo:'Medicina tradicional chinesa no SUS',subtitulo:'contribuições à integralidade do cuidado e à prevenção quaternária',tipoTese:'Dissertação',grau:'Mestrado em Saúde Coletiva',instituicao:'Universidade Federal de Santa Catarina',local:'Florianópolis',ano:'2026',c:['pnpic','medicalizacao'],nota:'Conferido no PDF. Orientação de Charles Dalcanale Tesser.'},
  {tipo:'tese',autores:'BARBOSA, Rodolfo Sant’Anna Costa',titulo:'A consensualidade e a comparticipação na perspectiva da resolução legítima de conflitos judicializados',subtitulo:'uma mudança de paradigma trazida pelo CPC/15?',tipoTese:'Monografia',grau:'Graduação em Direito',instituicao:'Universidade Federal do Rio Grande do Norte',local:'Natal',ano:'2019',c:['mediacao','lide'],nota:'Conferido no PDF. Útil como pista para Watanabe e a Resolução CNJ nº 125/2010.'},
  {tipo:'livro',autores:'AZEVEDO, André Gomma de (org.)',titulo:'Manual de mediação judicial',edicao:'5',local:'Brasília, DF',editora:'MPDFT',ano:'2016',c:['mediacao'],nota:'Edição do MPDFT, conferida no PDF. O texto cita a 6. ed., do CNJ.'}];
+
+const SEED20_V='s20';
+
+/* ====================== 30/11: revisão para a entrega de 02/12 ====================== */
+const SEED21_V='s21';
+const SOL_V5=`Nosso produto é o Plano de Mediação e Governança Colaborativa das PICs em Caatinga Velha. Proteger primeiro, mediar depois e governar junto: esse é o princípio que organiza o plano, cuja primeira etapa não exige recursos novos e se apoia em estruturas já existentes, como o Conselho Local, a Comissão de Ética, a Ouvidoria, o CAPS e o NASF-AB.
+Análise do conflito e alianças: no conflito de origem, confrontam-se o modelo biomédico e o saber tradicional quilombola; no processual, a notificação nº 045/2024-VISA e, após o fato novo, o assédio contra quem defende as PICs. Quem detém poder formal resiste às práticas (secretário, Vigilância Sanitária e Dr. Ricardo), ao passo que a pressão favorável vem do Ministério Público, do Conselho Local, do sindicato e da imprensa. Márcia Torres, o Pe. José e a universidade podem servir de ponte entre os grupos. O mapa de atores, com a matriz poder × interesse e a estratégia prevista para cada um, integra o material complementar.
+Estratégias de mediação: preventivamente, propomos canal de denúncia sigiloso vinculado à Ouvidoria, formação permanente “Entre o Fármaco e o Chá”, em PICs, ética e assédio, Círculos de Cuidado e orientação prévia à autuação. Em caráter corretivo, o plano segue duas trilhas. Na primeira, o assédio recebe proteção imediata e é apurado pela Comissão de Ética, sem passar por mediação com a vítima. Na segunda, o caso de Dona Margarida vai a uma mesa convocada pelo Conselho Local, com o Ministério Público como garantidor e pedido de suspensão do prazo da notificação. O fluxograma dessas duas trilhas acompanha o material complementar. Como estratégia transformativa, as praticantes passam a ser reconhecidas como mestras do saber, com voz e voto na governança.
+Protocolo de convivência: salvo-conduto para as praticantes que não comercializam enquanto durar a mediação e um termo de cooperação entre SMS, Vigilância, UBS, Conselho Local e comunidade estabelece orientação antes da autuação, registro do uso de plantas no prontuário sem termos depreciativos, boas práticas de preparo construídas com as raizeiras, referência e contrarreferência e revisão semestral.
+Governança: criação de uma comissão permanente de PICs dentro do Conselho Local, deliberativo por lei, com o Ministério Público como garantidor e prazo de resposta da gestão para cada deliberação. Quanto ao financiamento, previsto em duas etapas, insumos e horas protegidas vêm agora, e a rubrica própria na Programação Anual de Saúde, no exercício seguinte.
+Indicadores: a planilha de indicadores, no material complementar, reúne 15 indicadores, cada um com ponto de partida, meta, periodicidade e responsável. Além dos sugeridos pelo material da disciplina (atendimentos tradicionais, redução de conflitos, satisfação dos usuários e inclusão das PICs no Plano Municipal de Saúde), eles partem dos números do próprio caso, como a fila de auriculoterapia, que deve cair de seis para dois meses, os profissionais capacitados, de dois para seis, as autuações sem orientação prévia, com meta zero, os afastamentos por adoecimento mental, hoje dois em doze meses, e as deliberações do Conselho respondidas no prazo. O acompanhamento é mensal nos dados da UBS e da Vigilância, semestral na comissão do Conselho Local e anual para a satisfação da comunidade e a inclusão no Plano Municipal.
+Comunicação e formação: formação permanente “Entre o Fármaco e o Chá”, com as raizeiras entre os formadores, nota pública conjunta após a mesa de mediação e informação à comunidade na Casa de Rezas, na feira e nas igrejas.
+Implantação: em até 30 dias, proteção imediata e convocação da mesa; em até 60, termo de cooperação e canal de denúncia; em até 90, comissão em funcionamento e primeiro ciclo de formação.`;
+/* fontes dos conceitos sem as marcas de trabalho e com todas as obras citadas na síntese */
+const FONTES21={
+ assedio:'Hirigoyen (2002), Mal-estar no trabalho; Convenção nº 190 da OIT (2019), ainda não ratificada pelo Brasil; Lei nº 14.540/2023.',
+ epistemologias:'Santos e Meneses (2010), Epistemologias do Sul; Nunes e Louvison (2020), Saúde e Sociedade; Funasa (2021), Territórios sustentáveis e saudáveis, cap. 5.',
+ eps:'Portaria GM/MS nº 198/2004; Ceccim (2005), Interface: Comunicação, Saúde, Educação.',
+ governanca:'Ansell e Gash (2008), Journal of Public Administration Research and Theory; Funasa (2021), cap. 5.',
+ intersec:'Crenshaw (1989), University of Chicago Legal Forum; Akotirene (2019), Interseccionalidade; Collins e Bilge (2021), Interseccionalidade.',
+ justica:'Fricker (2007), Epistemic injustice.',
+ medicalizacao:'Tesser (2006), Interface: Comunicação, Saúde, Educação; Illich (1975), A expropriação da saúde.',
+ racismo:'Grosfoguel (2016), Sociedade e Estado; Santos e Meneses (2010), Epistemologias do Sul.',
+ origem:'Moore (1998), O processo de mediação; Teixeira (2026), Revista Brasileira de Educação Médica.',
+ pnpic:'Portaria GM/MS nº 971/2006; Portarias GM/MS nº 849/2017 e nº 702/2018; Decreto nº 5.813/2006.',
+ legal:'Convenção nº 169 da OIT (Decreto nº 10.088/2019); Lei nº 12.288/2010 (Estatuto da Igualdade Racial); Lei nº 13.123/2015.'};
+const PQ21={legal:['Responde ao MP na banca e ampara o salvo-conduto do protocolo de convivência.','Fundamenta a consulta prévia ao quilombo e ampara o salvo-conduto do protocolo de convivência.'],
+ visa:['Responde à pergunta da banca: é possível fiscalizar sem criminalizar?','Responde à pergunta central do debate: é possível fiscalizar sem criminalizar?']};
+const MAT21=['Podcast ou vídeo animado (formato a decidir)','Roteiro do vídeo em cordel animado, cena a cena, com versos, falas e referências'];
+const CONF21='busca online em 30/11/2026';
+/* referências conferidas online em 30/11 */
+const REFS21=[
+ {titulo:'Epistemologias do Sul e descolonização da saúde',set:{paginas:'e200563',doi:'10.1590/S0104-12902020200563',nota:'Número do artigo e DOI conferidos na SciELO.'}},
+ {titulo:'Educação permanente em saúde',set:{paginas:'161-168',doi:'10.1590/S1414-32832005000100013',nota:'Páginas e DOI conferidos na SciELO (fev. 2005).'}},
+ {titulo:'A estrutura do conhecimento nas universidades ocidentalizadas',set:{}},
+ {titulo:'Collaborative governance in theory and practice',set:{}},
+ {titulo:'Demarginalizing the intersection of race and sex',set:{nota:'Texto em que a autora propõe o termo interseccionalidade. Volume e páginas conferidos.'}},
+ {titulo:'Decreto nº 5.813, de 22 de junho de 2006',set:{nota:'Publicado no DOU de 23 jun. 2006.'}},
+ {titulo:'Lei nº 8.142, de 28 de dezembro de 1990',set:{}},
+ {titulo:'Portaria nº 886, de 20 de abril de 2010',set:{url:'https://bvsms.saude.gov.br/bvs/saudelegis/gm/2010/prt0886_20_04_2010.html',acesso:'2026-11-30',nota:'Número, data e ementa conferidos na Biblioteca Virtual em Saúde, que é citada como fonte de acesso.'}},
+ {titulo:'Stakeholder mapping',set:{nota:'Origem da matriz poder × interesse usada no mapa de atores.'}},
+ {titulo:'Interseccionalidade',autor:'AKOTIRENE',set:{nota:'Coleção Feminismos Plurais.'}},
+ {titulo:'Interseccionalidade',autor:'COLLINS',set:{edicao:'1',nota:'Tradução de Rane Souza.'}},
+ {titulo:'Convenção nº 190, de 21 de junho de 2019',set:{}},
+ {titulo:'Epistemic injustice',set:{}}];
 /* ---------- estado ---------- */
 const KEY='painel-caatinga-velha-v1';
-let S={mapa:{},banca:{},conc:{},extra:{},rel:{},papeis:{},crono:{},entregas:{},refs:{},planos:{},versoes:{},fatos:{},apres:{},rot:{},ind:{}};
+let S={mapa:{},banca:{},conc:{},extra:{},rel:{},papeis:{},crono:{},entregas:{},refs:{},planos:{},versoes:{},fatos:{},apres:{},rot:{},ind:{},flx:{}};
 let canStore=true;
 try{const r=localStorage.getItem(KEY); if(r) S=Object.assign(S,JSON.parse(r));}catch(e){canStore=false}
 if(!CONFIG.dbUrl&&S.seedV!==SEED_V){for(const id in SEED)for(const f in SEED[id]){const t=S.conc[id]||(S.conc[id]={});if(!t[f])t[f]=SEED[id][f]}S.seedV=SEED_V;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -2193,7 +2235,7 @@ async function pull(){ if(!WEB||document.hidden)return;
     if(firstPull&&(R.meta&&R.meta.seedRel)!==SEED_REL_V){for(const k of ['rel','papeis','crono','entregas'])if(R[k]===undefined){S[k]=JSON.parse(JSON.stringify(SEED_REL[k]));queue.set(k,S[k])}queue.set('meta/seedRel',SEED_REL_V)}
     if(!queue.has('rel'))for(const f in R.rel||{}){if(f==='sec'&&R.rel.sec&&typeof R.rel.sec==='object'){if(queue.has('rel/sec'))continue;const o=Object.assign({},R.rel.sec);for(const k of queue.keys())if(k.startsWith('rel/sec/'))o[k.slice(8)]=(S.rel.sec||{})[k.slice(8)];S.rel.sec=o}else if(!pending('rel/'+f))S.rel[f]=R.rel[f]}
     if(!S.rel.sec){S.rel.sec=defSec();queue.set('rel/sec',S.rel.sec)}if(S.rel.pontos===undefined){S.rel.pontos=true;queue.set('rel/pontos',true)}
-    for(const col of ['papeis','crono','entregas','refs','planos','versoes','apres','rot','ind'])S[col]=mergeCol(col,R[col]);
+    for(const col of ['papeis','crono','entregas','refs','planos','versoes','apres','rot','ind','flx'])S[col]=mergeCol(col,R[col]);
     if(firstPull&&(R.meta&&R.meta.seed2)!==SEED2_V){seed2Web(R);queue.set('meta/seed2',SEED2_V)}
     if(firstPull&&(R.meta&&R.meta.seed4)!==SEED4_V){seed4(true);queue.set('meta/seed4',SEED4_V)}
     if(firstPull&&(R.meta&&R.meta.seed5)!==SEED5_V){seed5(true);queue.set('meta/seed5',SEED5_V)}
@@ -2211,6 +2253,8 @@ async function pull(){ if(!WEB||document.hidden)return;
     if(firstPull&&(R.meta&&R.meta.seed17)!==SEED17_V){seed17(true);queue.set('meta/seed17',SEED17_V)}
     if(firstPull&&(R.meta&&R.meta.seed18)!==SEED18_V){seed18(true);queue.set('meta/seed18',SEED18_V)}
     if(firstPull&&(R.meta&&R.meta.seed19)!==SEED19_V){seed19(true);queue.set('meta/seed19',SEED19_V)}
+    if(firstPull&&(R.meta&&R.meta.seed20)!==SEED20_V){seed20(true);queue.set('meta/seed20',SEED20_V);flxRedraw()}
+    if(firstPull&&(R.meta&&R.meta.seed21)!==SEED21_V){seed21(true);queue.set('meta/seed21',SEED21_V)}
     for(const k in R.banca||{}) if(!pending('banca/'+k)) S.banca[k]=R.banca[k];
     const before=Object.keys(S.extra).sort().join(), ex={};
     for(const id in R.extra||{}) ex[id]=pending('extra/'+id)?S.extra[id]:R.extra[id];
@@ -2365,7 +2409,7 @@ $('#dClose').addEventListener('click',()=>dlg.close());
 $('#dCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#dump').value);$('#dMsg').textContent='Dados copiados.'}catch(e){$('#dump').select();$('#dMsg').textContent='Selecione o texto e copie manualmente.'}});
 $('#dLoad').addEventListener('click',()=>{try{const d=JSON.parse($('#dump').value);if(typeof d!=='object'||!d||!d.mapa)throw 0;
   if(Array.isArray(d.extra)){const o={};d.extra.forEach(x=>o[x.id]={nome:x.nome});d.extra=o}
-  S=Object.assign({mapa:{},banca:{},conc:{},extra:{},rel:{},papeis:{},crono:{},entregas:{},refs:{},planos:{},versoes:{},fatos:{},apres:{},rot:{},ind:{}},d);saveLocal();
+  S=Object.assign({mapa:{},banca:{},conc:{},extra:{},rel:{},papeis:{},crono:{},entregas:{},refs:{},planos:{},versoes:{},fatos:{},apres:{},rot:{},ind:{},flx:{}},d);saveLocal();
   if(WEB){for(const id in S.mapa)for(const f in S.mapa[id])queue.set('mapa/'+id+'/'+f,S.mapa[id][f]);for(const id in S.conc)for(const f in S.conc[id])queue.set('conc/'+id+'/'+f,S.conc[id][f]);for(const k in S.banca)queue.set('banca/'+k,S.banca[k]);for(const id in S.extra)queue.set('extra/'+id,S.extra[id]);for(const k of ['rel','papeis','crono','entregas','refs','planos','versoes','apres','rot','ind'])if(Object.keys(S[k]||{}).length)queue.set(k,S[k]);flush()}
   drawForms();drawMatrix();drawConc();showQ();drawBTable();drawRelEdit();drawEntregas();renderPreview();drawRefs();updateHero();drawPlanos();drawApres();progress();$('#dMsg').textContent='Dados carregados.'}
  catch(e){$('#dMsg').textContent='O texto colado não é um arquivo válido deste painel. Copie novamente o conteúdo completo.';const t=$('#dump');t.classList.remove('shake');void t.offsetWidth;t.classList.add('shake')}});
@@ -3063,7 +3107,8 @@ const refsCons=()=>refsSorted().filter(([,r])=>r.naoCitada).map(([,x])=>abnt(x))
 const consHTML=(L,st)=>L.length?`<p style="${st||''};font-weight:bold;text-align:center;margin:24pt 0 12pt;page-break-after:avoid">OBRAS CONSULTADAS</p>`+L.map(r=>`<p style="font-size:12pt;line-height:1;margin:0 0 12pt;text-align:left">${r}</p>`).join(''):'';
 function entRefsList(){const lib=refsCit().map(([,x])=>abnt(x));if(lib.length)return lib;return IMPORT_REFS.slice().map(r=>abnt(Object.assign({},r))).sort((a,b)=>norm(plain(a))<norm(plain(b))?-1:1)}
 function drawEntRefs(){const e=$('#entRefs');if(!e)return;const L=entRefsList();e.innerHTML=(refsSorted().length?'':'<p class="muted">A biblioteca ainda não tem as obras importadas; a lista abaixo usa a lista de referências do grupo.</p>')+L.map(r=>`<p style="margin:0 0 8px">${r}</p>`).join('')+(refsCons().length?`<p class="kicker" style="margin:14px 0 6px">Obras consultadas (lidas, não citadas)</p>`+refsCons().map(r=>`<p style="margin:0 0 8px">${r}</p>`).join(''):'')}
-function entStatus(){const e=$('#entStatus');if(!e)return;const cs=allConc(),ok=cs.filter(k=>((S.conc[k.id]||{}).sintese||'').trim()).length;
+function entConc(){return allConc().filter(k=>!k.extra||((S.conc[k.id]||{}).sintese||'').trim())}
+function entStatus(){const e=$('#entStatus');if(!e)return;const cs=entConc(),ok=cs.filter(k=>((S.conc[k.id]||{}).sintese||'').trim()).length;
  e.innerHTML=`Problema: ${((S.rel||{}).problema||'').trim()?'preenchido':'<b>vazio</b>'}<br>Conceitos com síntese: ${ok} de ${cs.length}<br>Solução: ${(rotInfo().solucao||'').trim()?'preenchida':'<b>vazia</b>'}<br>Material complementar: slides, mapa, fluxograma, ${indList().length} indicadores, linha do tempo, perguntas, siglas e a descrição da ferramenta<br>Referências: ${entRefsList().length}`}
 function entEdited(p){if(p.startsWith('rot/')){const id=p.split('/')[1];if(id!=='info'){const t=document.getElementById('ebt-'+id);if(t)t.textContent=(S.rot[id]||{}).bloco||'Bloco sem título';entTempo()}}entStatus();if(!$('#entDocWrap').hidden)$('#entDoc').innerHTML=entHTML()}
 function entHTML(){const r=S.rel||{},ano=new Date().getFullYear(),P='font-size:12pt;line-height:1.5;margin:0 0 6pt;text-align:justify';
@@ -3081,7 +3126,7 @@ function entHTML(){const r=S.rel||{},ano=new Date().getFullYear(),P='font-size:1
  <p style="${P};text-align:left;margin:10pt 0 4pt"><b>Componentes do grupo:</b></p>${tbl(['Nome','Papel'],ps.map(p=>[p.nome||'',p.papel||'']),['66%','34%'])}`;
  const fm=(rotInfo().formato||'').trim();if(fm)s+=`<p style="${P};margin-top:10pt"><b>Formato:</b> ${esc(fm)}</p>`;
  s+=H('Problema formulado',4)+SUB('Problema')+pp(r.problema)+SUB('Justificativa')+pp(r.justificativa);
- s+=H('Conceitos teóricos pesquisados',6);allConc().forEach(k=>{const x=S.conc[k.id]||{};s+=SUB(k.nome)+pp(x.sintese||x.pq)+((x.fontes||'').trim()?`<p style="${P};font-size:11pt"><b>Fontes:</b> ${esc(x.fontes)}</p>`:'')});
+ s+=H('Conceitos teóricos pesquisados',6);entConc().forEach(k=>{const x=S.conc[k.id]||{};s+=SUB(k.nome)+pp(x.sintese||x.pq)+((x.fontes||'').trim()?`<p style="${P};font-size:11pt"><b>Fontes:</b> ${esc(x.fontes)}</p>`:'')});
  s+=H('Solução proposta',8)+pp(rotInfo().solucao);
  const M=String(rotInfo().material||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);s+=`<h2 style="font-size:12pt;font-weight:bold;line-height:1.5;margin:18pt 0 6pt;page-break-after:avoid">MATERIAL COMPLEMENTAR</h2>`+(M.length?`<ul style="${P};text-align:left;padding-left:1.25cm">${M.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:pp(''));
  s+=`<div style="page-break-inside:avoid"><p style="font-size:10pt;margin:12pt 0 4pt"><b>Figura 1</b> – Fluxograma da mediação em duas trilhas</p><div style="max-width:15cm;margin:0 auto">${fluxoAtual()}</div><p style="font-size:10pt;margin:3pt 0 12pt">Fonte: Elaborado pelo grupo (${ano}).</p></div>`;
@@ -3137,11 +3182,11 @@ $('#indList').addEventListener('click',e=>{const b=e.target.closest('button');if
  if(b.dataset.idel)twoStep(b,()=>{delItem('ind',b.dataset.idel);drawInd()},'Confirmar')});
 $('#indAdd').addEventListener('click',()=>{const xs=indList();const id='i'+uid();setPut('ind/'+id,{ord:xs.length?xs[xs.length-1][1].ord+1:1,ind:'',base:'',meta:'',per:'',prazo:'',fonte:'',resp:''});drawInd();const t=document.getElementById('ii-'+id);if(t){t.scrollIntoView({block:'center'});t.focus()}});
 $('#indCopy').addEventListener('click',()=>{const f=v=>String(v||'').replace(/\s+/g,' ');copyTable([['Indicador','Ponto de partida','Meta','Periodicidade','Prazo','Fonte do dado','Responsável']].concat(indList().map(([,x])=>[f(x.ind),f(x.base),f(x.meta),f(x.per),f(x.prazo),f(x.fonte),f(x.resp)])),'Indicadores copiados como tabela. Cole no Word ou no Docs.')});
-const fluxoAtual=()=>fluxoSVG((S.rot||{}).fluxo);
+const fluxoAtual=()=>flxList().length?flxSVG(((S.rot||{}).fluxo||{}).nota):fluxoSVG((S.rot||{}).fluxo);
 let fxT;function drawFluxo(){clearTimeout(fxT);fxT=setTimeout(()=>{const e=$('#fluxo');if(e)e.innerHTML=fluxoAtual()},120)}
 $('#fluxo').innerHTML=fluxoAtual();
 $('#fluxoEd').addEventListener('input',drawFluxo);
-$('#fluxoReset').addEventListener('click',e=>twoStep(e.target,()=>{for(const k in FLUXO_DEF)setPut('rot/fluxo/'+k,FLUXO_DEF[k]);syncBound();drawFluxo();toast('Fluxograma original restaurado')},'Confirmar: apaga as alterações'));
+$('#fluxoReset').addEventListener('click',e=>twoStep(e.target,()=>{flxList().forEach(([id])=>delItem('flx',id));const o=flxFromOld(FLUXO_DEF);for(const id in o)setPut('flx/'+id,o[id]);setPut('rot/fluxo/nota',FLUXO_DEF.nota);flxRedraw();toast('Fluxograma original restaurado')},'Confirmar: apaga as alterações'));
 $('#fluxoPrint').addEventListener('click',()=>{$('#printArea').innerHTML=`<div style="font-family:Times New Roman,Times,serif"><p style="font-size:11pt;margin:0 0 6pt"><b>Figura 1</b> – Fluxograma da mediação em duas trilhas</p>${fluxoAtual()}<p style="font-size:10pt">Fonte: Elaborado pelo grupo (${new Date().getFullYear()}).</p></div>`;try{window.print()}catch(e){toast('A impressão não abriu. Use o endereço do painel no GitHub.')}});
 function seed10(web){if(indList().length)return;const o={};IND_SEED.forEach((x,i)=>o['i'+(i+1)]=Object.assign({ord:i+1},x));S.ind=o;if(web){queue.set('ind',o);drawInd();entStatus()}}
 function refreshInd(){const sig=JSON.stringify(indList().map(x=>x[0]));if(sig!==indSig&&!$('#indList').contains(document.activeElement))drawInd();else indPrev()}
@@ -3267,6 +3312,99 @@ function seed19(web){const q=(p,v)=>{if(web)queue.set(p,v)};if(!S.refs)S.refs={}
  if(ft!==f0){inf.ferramenta=ft;q('rot/info/ferramenta',ft)}
  if(web){syncBound();drawRefs();updateConcRefs();drawPlanos();renderPreview();progress()}}
 
+/* 30/11: solução que cita mapa, fluxograma e planilha; fontes sem "a conferir"; referências conferidas online. O anterior fica em backup/antes-30-11. */
+function seed21(web){const q=(p,v)=>{if(web)queue.set(p,v)};if(!S.rot)S.rot={};const inf=S.rot.info||(S.rot.info={});if(!S.conc)S.conc={};if(!S.refs)S.refs={};
+ const bk={quando:new Date().toISOString(),solucao:inf.solucao||'',material:inf.material||'',conc:{},refs:{}};
+ inf.solucao=SOL_V5;q('rot/info/solucao',SOL_V5);
+ const m=String(inf.material||'');if(m.includes(MAT21[0])){inf.material=m.split(MAT21[0]).join(MAT21[1]);q('rot/info/material',inf.material)}
+ const clean=v=>String(v||'').replace(/[,;]?\s*a conferir\.?/gi,'').replace(/\s+\./g,'.').replace(/\s{2,}/g,' ').trim();
+ for(const [id,c] of Object.entries(S.conc)){if(!c||typeof c!=='object')continue;let f=c.fontes;
+  if(typeof f==='string'){const f0=f;if(FONTES21[id])f=FONTES21[id];else if(/conferir/i.test(f))f=clean(f);if(f&&!/\.$/.test(f))f+='.';if(f!==f0){bk.conc[id]=Object.assign(bk.conc[id]||{},{fontes:f0});c.fontes=f;q('conc/'+id+'/fontes',f)}}
+  if(PQ21[id]&&c.pq===PQ21[id][0]){bk.conc[id]=Object.assign(bk.conc[id]||{},{pq:c.pq});c.pq=PQ21[id][1];q('conc/'+id+'/pq',c.pq)}}
+ const all=Object.entries(S.refs).filter(([,r])=>r&&r.titulo);
+ REFS21.forEach(x=>{const h=all.find(([,r])=>(norm(r.titulo)===norm(x.titulo)||norm(r.titulo).startsWith(norm(x.titulo)+':'))&&(!x.autor||norm(r.autores||'').includes(norm(x.autor))));if(!h)return;const [id,r]=h;
+  bk.refs[id]=clone(r);Object.assign(r,x.set,{conferir:false,confPor:CONF21});q('refs/'+id,r)});
+ if(web)queue.set('backup/antes-30-11',bk);else S.backup3011=bk;
+ if(web){syncBound();drawRefs();updateConcRefs();renderPreview();progress()}}
+
+/* ====================== 29/11: fluxograma montado por caixas (pai, filho, ordem) ====================== */
+var FLX_ESTILOS=[['escura','Caixa escura'],['laranja','Caixa laranja'],['verde','Caixa verde'],['neutra','Caixa neutra'],['tracejada','Caixa tracejada'],['tlaranja','Título laranja, sem caixa'],['tverde','Título verde, sem caixa']];
+function flxList(){return Object.entries(S.flx||{}).filter(([,x])=>x&&typeof x==='object')}
+function flxModel(){const L=flxList(),by=Object.fromEntries(L);const ok=id=>id&&by[id];
+ const kids={},roots=[],junc=[];
+ L.forEach(([id,x])=>{const p=ok(x.pai)?x.pai:'';const p2=ok(x.pai2)&&x.pai2!==p?x.pai2:'';if(p&&p2)junc.push(id);else if(p)(kids[p]=kids[p]||[]).push(id);else roots.push(id)});
+ junc.forEach(id=>{(kids['@'+id]=kids['@'+id]||[])});
+ const so=a=>a.sort((i,j)=>(by[i].ord||0)-(by[j].ord||0));Object.values(kids).forEach(so);so(roots);
+ const dep={},seen=new Set();const d=id=>{if(dep[id]!==undefined)return dep[id];if(seen.has(id))return 0;seen.add(id);const x=by[id];const ps=[x.pai,x.pai2].filter(ok);dep[id]=ps.length?Math.max(...ps.map(d))+1:0;return dep[id]};
+ L.forEach(([id])=>d(id));
+ return {by,kids,roots,junc,dep}}
+function flxDesc(id,M){const out=new Set();const go=i=>{(M.kids[i]||[]).forEach(k=>{if(!out.has(k)){out.add(k);go(k)}});M.junc.forEach(j=>{const x=M.by[j];if((x.pai===i||x.pai2===i)&&!out.has(j)){out.add(j);go(j)}})};go(id);return out}
+function flxSVG(nota){const M=flxModel(),by=M.by;const esc2=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ if(!Object.keys(by).length)return '<p class="muted">O fluxograma está vazio. Use “Adicionar caixa”.</p>';
+ const wrap=(t,n)=>{const w=String(t||'').split(/\s+/).filter(Boolean),R=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n){if(c)R.push(c);c=x}else c=(c+' '+x).trim()});if(c)R.push(c);return R};
+ const BW=250,UW=280,tit=x=>x.estilo==='tlaranja'||x.estilo==='tverde';
+ const hOf=x=>{const a=wrap(x.t,30).length,b=x.s?wrap(x.s,36).length:0;return tit(x)?Math.max(34,a*15+b*14+8):Math.max(56,a*17+b*15+(b?4:0)+24)};
+ /* largura de cada subárvore e posição horizontal */
+ const W={},X={};const wid=id=>{if(W[id])return W[id];const ks=M.kids[id]||[];W[id]=Math.max(1,ks.reduce((s,k)=>s+wid(k),0));return W[id]};
+ const place=(id,left)=>{X[id]=left+wid(id)/2;let c=left;(M.kids[id]||[]).forEach(k=>{place(k,c);c+=wid(k)})};
+ let cur=0;M.roots.forEach(r=>{place(r,cur);cur+=wid(r)});
+ let pend=M.junc.slice(),guard=0;while(pend.length&&guard++<50){pend=pend.filter(j=>{const x=by[j];if(X[x.pai]===undefined||X[x.pai2]===undefined)return true;const cx=(X[x.pai]+X[x.pai2])/2;place(j,cx-wid(j)/2);X[j]=cx;return false})}
+ pend.forEach(j=>{place(j,cur);cur+=wid(j)});
+ const ids=Object.keys(by).filter(id=>X[id]!==undefined);
+ const minX=Math.min(...ids.map(i=>X[i]-.5)),maxX=Math.max(...ids.map(i=>X[i]+.5));
+ const px=id=>20+(X[id]-minX)*UW;const Wd=Math.max(560,(maxX-minX)*UW+40);
+ const maxD=Math.max(...ids.map(i=>M.dep[i])),rowH=[];for(let d=0;d<=maxD;d++)rowH[d]=Math.max(34,...ids.filter(i=>M.dep[i]===d).map(i=>hOf(by[i])));
+ const rowY=[];let y=16;for(let d=0;d<=maxD;d++){rowY[d]=y;y+=rowH[d]+46}
+ const notaL=nota?wrap(nota,Math.floor(Wd/6.6)):[];const H=y-46+16+(notaL.length?notaL.length*15+14:0);
+ const top=id=>rowY[M.dep[id]],h=id=>hOf(by[id]);
+ let s=`<svg viewBox="0 0 ${Wd} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxograma da mediação" style="width:100%;height:auto;font-family:Arial,Helvetica,sans-serif">
+ <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6660"/></marker>
+ <style>.ft{font-size:14px;font-weight:700;fill:#1d2622}.fs{font-size:12px;fill:#46514b}.fa{stroke:#5b6660;stroke-width:1.8;fill:none}</style></defs>`;
+ /* ligações */
+ ids.forEach(id=>{const x=by[id];[x.pai,x.pai2].filter(p=>p&&by[p]&&X[p]!==undefined).forEach(p=>{const x1=px(p),y1=top(p)+h(p),x2=px(id),y2=top(id);const ym=y2-18;
+  s+=Math.abs(x1-x2)<1?`<path d="M${x1},${y1} L${x2},${y2}" class="fa" marker-end="url(#ah2)"/>`:`<path d="M${x1},${y1} L${x1},${ym} L${x2},${ym} L${x2},${y2}" class="fa" marker-end="url(#ah2)"/>`})});
+ /* caixas */
+ const ST={escura:['#1f3329','#1f3329','#fff','#d9e6de',''],laranja:['#fbe5d8','#a3441a','#1d2622','#46514b',''],verde:['#e3efe8','#2b6a4e','#1d2622','#46514b',''],neutra:['#ffffff','#9aa59f','#1d2622','#46514b',''],tracejada:['#f5f7f5','#9aa59f','#1d2622','#46514b','5 4']};
+ ids.forEach(id=>{const x=by[id],cx=px(id),y0=top(id),hh=h(id),est=x.estilo||'neutra';const a=wrap(x.t,30),b=x.s?wrap(x.s,36):[];
+  if(tit(x)){const col=est==='tverde'?'#2b6a4e':'#a3441a';s+=a.map((l,i)=>`<text x="${cx}" y="${y0+14+i*15}" text-anchor="middle" style="font-size:12px;font-weight:700;letter-spacing:.08em;fill:${col}">${esc2(l.toUpperCase())}</text>`).join('')+b.map((l,i)=>`<text x="${cx}" y="${y0+14+a.length*15+i*14}" text-anchor="middle" class="fs">${esc2(l)}</text>`).join('');return}
+  const c=ST[est]||ST.neutra;const tot=a.length*17+(b.length?b.length*15+4:0);const ty=y0+hh/2-tot/2+13;
+  s+=`<rect x="${cx-BW/2}" y="${y0}" width="${BW}" height="${hh}" rx="10" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.5"${c[4]?` stroke-dasharray="${c[4]}"`:''}/>`+a.map((l,i)=>`<text x="${cx}" y="${ty+i*17}" text-anchor="middle" class="ft" style="fill:${c[2]}">${esc2(l)}</text>`).join('')+b.map((l,i)=>`<text x="${cx}" y="${ty+a.length*17+4+i*15}" text-anchor="middle" class="fs" style="fill:${c[3]}">${esc2(l)}</text>`).join('')});
+ s+=notaL.map((l,i)=>`<text x="${Wd/2}" y="${H-10-(notaL.length-1-i)*15}" text-anchor="middle" class="fs">${esc2(l)}</text>`).join('');
+ return s+'</svg>'}
+/* modelo inicial a partir do fluxograma de duas trilhas (ou do que o grupo já editou nele) */
+function flxFromOld(F){F=Object.assign({},FLUXO_DEF,F||{});const out={};let o=0;const add=(t,s,estilo,pai,pai2)=>{const id='x'+uid()+(o++);out[id]={ord:o,t,s:s||'',estilo,pai:pai||'',pai2:pai2||''};return id};
+ const passos=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const k=x.indexOf('|');return k<0?[x,'']:[x.slice(0,k).trim(),x.slice(k+1).trim()]});
+ const r=add(F.topoT,F.topoS,'escura');const t1=add(F.t1Nome,F.t1Sub,'tlaranja',r),t2=add(F.t2Nome,F.t2Sub,'tverde',r);
+ let a=t1;passos(F.t1Passos).forEach(([t,s])=>{a=add(t,s,'laranja',a)});let b=t2;passos(F.t2Passos).forEach(([t,s])=>{b=add(t,s,'verde',b)});
+ add(F.baseT,F.baseS,'tracejada',a,b);return out}
+function seed20(web){if(flxList().length)return;const o=flxFromOld((S.rot||{}).fluxo);S.flx=o;if(web)for(const id in o)queue.set('flx/'+id,o[id])}
+/* editor */
+var flxSig='';
+function flxOrder(){const M=flxModel(),out=[],seen=new Set();const go=(id,d)=>{if(seen.has(id))return;seen.add(id);out.push([id,d]);(M.kids[id]||[]).forEach(k=>go(k,d+1));M.junc.filter(j=>M.by[j].pai===id).forEach(j=>go(j,d+1))};
+ M.roots.forEach(r=>go(r,0));Object.keys(M.by).forEach(id=>go(id,0));return {M,out}}
+function drawFlxEd(){const box=$('#flxList');if(!box)return;const {M,out}=flxOrder();const nome=id=>{const x=M.by[id];return x?(x.t||'(sem título)').slice(0,48):''};
+ box.innerHTML=out.length?out.map(([id,d],i)=>{const x=M.by[id];const desc=flxDesc(id,M);const opts=(sel,excl)=>`<option value="">nenhuma (topo)</option>`+out.filter(([o])=>o!==id&&!desc.has(o)&&o!==excl).map(([o])=>`<option value="${o}" ${o===sel?'selected':''}>${esc(nome(o))}</option>`).join('');
+  const sib=(x.pai&&!x.pai2?(M.kids[x.pai]||[]):M.roots);const si=sib.indexOf(id);
+  return `<div class="flxc" style="margin-left:${Math.min(d,6)*14}px"><div class="ahead"><span class="anum num">${i+1}</span><b>${esc(nome(id))}</b></div>
+  <label class="f">Título<input type="text" id="fxt-${id}" data-p="flx/${id}/t"></label>
+  <label class="f">Detalhe (opcional)<input type="text" id="fxs-${id}" data-p="flx/${id}/s"></label>
+  <label class="f">Estilo<select id="fxe-${id}" data-p="flx/${id}/estilo">${FLX_ESTILOS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label>
+  <label class="f">Fica abaixo de<select data-fxpai="${id}">${opts(x.pai||'',x.pai2)}</select></label>
+  <label class="f">Também recebe seta de (para juntar trilhas)<select data-fxpai2="${id}">${opts(x.pai2||'',x.pai).replace('nenhuma (topo)','nenhuma')}</select></label>
+  <div class="toolbar" style="flex-wrap:wrap"><button class="btn icon" type="button" data-fxup="${id}" ${si<=0?'disabled':''} aria-label="Para a esquerda">←</button><button class="btn icon" type="button" data-fxdown="${id}" ${si<0||si>=sib.length-1?'disabled':''} aria-label="Para a direita">→</button><button class="btn" type="button" data-fxkid="${id}">+ Abaixo</button><button class="btn" type="button" data-fxsib="${id}">+ Ao lado</button><button class="btn" type="button" data-fxdel="${id}">Remover</button></div></div>`}).join(''):'<p class="muted">Nenhuma caixa.</p>';
+ flxSig=JSON.stringify(flxList().map(([id,x])=>[id,x.pai,x.pai2,x.ord]).sort());syncBound()}
+function flxRedraw(){drawFlxEd();drawFluxo()}
+function flxNew(pai,ord,estilo){const id='x'+uid();setPut('flx/'+id,{ord,t:'Nova caixa',s:'',estilo:estilo||'neutra',pai:pai||'',pai2:''});flxRedraw();const e=document.getElementById('fxt-'+id);if(e){e.scrollIntoView({block:'center'});e.select()}}
+$('#flxList').addEventListener('change',e=>{const t=e.target;if(t.dataset.fxpai!==undefined){setPut('flx/'+t.dataset.fxpai+'/pai',t.value);flxRedraw()}if(t.dataset.fxpai2!==undefined){setPut('flx/'+t.dataset.fxpai2+'/pai2',t.value);flxRedraw()}if(t.id&&t.id.startsWith('fxe-'))setTimeout(drawFluxo,50)});
+$('#flxList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const M=flxModel();
+ const sibs=id=>{const x=M.by[id];return x.pai&&!x.pai2?(M.kids[x.pai]||[]):M.roots};
+ const mv=(id,dl)=>{const L=sibs(id),i=L.indexOf(id),j=i+dl;if(i<0||j<0||j>=L.length)return;const a=M.by[L[i]].ord||0,c=M.by[L[j]].ord||0;setPut('flx/'+L[i]+'/ord',c===a?c+dl:c);setPut('flx/'+L[j]+'/ord',a);flxRedraw()};
+ if(b.dataset.fxup)mv(b.dataset.fxup,-1);if(b.dataset.fxdown)mv(b.dataset.fxdown,1);
+ if(b.dataset.fxkid){const id=b.dataset.fxkid;const ks=M.kids[id]||[];flxNew(id,ks.length?Math.max(...ks.map(k=>M.by[k].ord||0))+1:1,M.by[id].estilo&&!['tlaranja','tverde','escura'].includes(M.by[id].estilo)?M.by[id].estilo:'neutra')}
+ if(b.dataset.fxsib){const id=b.dataset.fxsib,x=M.by[id];const L=sibs(id),i=L.indexOf(id);const nx=L[i+1]?M.by[L[i+1]].ord:(x.ord||0)+2;flxNew(x.pai2?'':x.pai,((x.ord||0)+nx)/2,x.estilo)}
+ if(b.dataset.fxdel){const id=b.dataset.fxdel;twoStep(b,()=>{const x=M.by[id];Object.entries(M.by).forEach(([k,y])=>{if(y.pai===id)setPut('flx/'+k+'/pai',x.pai||'');if(y.pai2===id)setPut('flx/'+k+'/pai2','')});delItem('flx',id);flxRedraw()},'Confirmar')}});
+$('#flxAdd').addEventListener('click',()=>{const M=flxModel();flxNew('',M.roots.length?Math.max(...M.roots.map(r=>M.by[r].ord||0))+1:1,'neutra')});
+
 /* material complementar: o que o painel tem e o roteiro não usa */
 function matHTML(only){const want=k=>!only||only===k;const F='font-family:Times New Roman,Times,serif;color:#000',P='font-size:12pt;line-height:1.5;margin:0 0 6pt;text-align:justify';const ano=new Date().getFullYear();
  const TH='text-align:left;font-weight:bold;vertical-align:bottom;padding:3pt 4pt;border-top:1.5pt solid #000;border-bottom:.75pt solid #000';
@@ -3313,7 +3451,7 @@ function homeCounts(){const s=(id,t)=>{const e=document.getElementById(id);if(e)
 
 /* atualizações depois de editar ou de ler o banco */
 let pfT;function refreshPF(){clearTimeout(pfT);pfT=setTimeout(()=>{refreshPlanos();progress()},300)}
-function refreshNew2(){justState();if(!$('#fluxoEd').contains(document.activeElement))drawFluxo();refreshEnt();refreshInd();const sig=JSON.stringify(apresList().map(x=>x[0]));if(sig!==apresSig&&!$('#apresList').contains(document.activeElement))drawApres();else{apresList().forEach(([id,x])=>{const t=document.getElementById('ast-'+id);if(t)t.textContent=x.titulo||'Slide sem título'});drawApresPrev()}refreshPlanos()}
+function refreshNew2(){justState();if(!$('#fluxoEd').contains(document.activeElement)){const sg=JSON.stringify(flxList().map(([id,x])=>[id,x.pai,x.pai2,x.ord]).sort());if(sg!==flxSig)drawFlxEd();drawFluxo()}refreshEnt();refreshInd();const sig=JSON.stringify(apresList().map(x=>x[0]));if(sig!==apresSig&&!$('#apresList').contains(document.activeElement))drawApres();else{apresList().forEach(([id,x])=>{const t=document.getElementById('ast-'+id);if(t)t.textContent=x.titulo||'Slide sem título'});drawApresPrev()}refreshPlanos()}
 
 
 /* ---------- movimento ---------- */
@@ -3357,8 +3495,10 @@ if(!CONFIG.dbUrl&&S.seed16!==SEED16_V){seed16(false);S.seed16=SEED16_V;saveLocal
 if(!CONFIG.dbUrl&&S.seed17!==SEED17_V){seed17(false);S.seed17=SEED17_V;saveLocal()}
 if(!CONFIG.dbUrl&&S.seed18!==SEED18_V){seed18(false);S.seed18=SEED18_V;saveLocal()}
 if(!CONFIG.dbUrl&&S.seed19!==SEED19_V){seed19(false);S.seed19=SEED19_V;saveLocal()}
+if(!CONFIG.dbUrl&&S.seed20!==SEED20_V){seed20(false);S.seed20=SEED20_V;saveLocal()}
+if(!CONFIG.dbUrl&&S.seed21!==SEED21_V){seed21(false);S.seed21=SEED21_V;saveLocal()}
 drawSecs();drawRelEdit();drawEntregas();renderPreview();drawRefs();updateHero();
-drawPlanos();drawApres();drawTL();drawHist();drawMM();homeCounts();justState();drawEntrega();drawInd();
+drawPlanos();drawApres();drawFlxEd();drawFluxo();drawTL();drawHist();drawMM();homeCounts();justState();drawEntrega();drawInd();
 drawGroups();drawActors();drawSig();drawForms();drawMatrix();drawConc();showQ();drawBTable();progress();route();
 if(WEB){status('Conectando ao banco do grupo');pull();setInterval(pull,6000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});window.addEventListener('beforeunload',()=>{if(queue.size)flush()})}
 else status(canStore?'Salvo só neste navegador':'Este navegador não permite salvar');
