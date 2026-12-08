@@ -2172,6 +2172,46 @@ const REFS21=[
  {titulo:'Interseccionalidade',autor:'COLLINS',set:{edicao:'1',nota:'Tradução de Rane Souza.'}},
  {titulo:'Convenção nº 190, de 21 de junho de 2019',set:{}},
  {titulo:'Epistemic injustice',set:{}}];
+
+/* ====================== 08/12: relatório final após a avaliação por pares (05/12) ====================== */
+const SEED22_V='s22';
+const PROF_V='Prof. Dr. Luis Alberto Valotta';
+const VIDEO_LINK='https://www.youtube.com/watch?v=ijNMW5iL2ZY';
+const ENTREGA_FINAL='2026-12-11';
+const REFS_TIRAR=['Cultura da sentença e cultura da pacificação','O processo de mediação','Mal-estar no trabalho'];
+const SINT22={
+ lide:['Watanabe (2005), por sua vez, contrapõe a cultura da sentença à cultura da pacificação. ',''],
+ origem:[null,'Teixeira (2026) distingue dois perfis de conflito. Os de origem nascem de disputas por recursos, choques de valores ou assimetrias de poder, dificilmente se resolvem de forma espontânea e tendem a escalar; os processuais surgem quando a maneira de lidar com a divergência se desloca da colaboração e do compromisso para a competição, a acomodação ou a evitação. Embora formulado para a aprendizagem baseada em problemas, o modelo ajuda a ler o caso: o conflito de origem opõe o modelo biomédico ao saber tradicional, com nítida assimetria de poder, e o processual tomou forma na notificação e nas denúncias de assédio, quando a resposta institucional passou a ser a punição e o silêncio. A cada um correspondem estratégias distintas no plano.'],
+ governanca:['No plano, a comissão de PICs','Em diálogo com essa leitura, a Fundação Nacional de Saúde (2021) descreve a governança viva, que estrutura, a partir do território e de suas comunidades tradicionais, espaços coletivos de decisão livres de constrangimentos e marcados por respeito e equidade. No plano, a comissão de PICs'],
+ intersec:['Akotirene (2019) traz o conceito para o debate brasileiro.','Akotirene (2019) traz o conceito para o debate brasileiro, e Collins e Bilge (2021) o tratam como ferramenta analítica para compreender como as desigualdades se produzem nas instituições.'],
+ assedio:[null,'A Convenção nº 190 da OIT (2019) entende por violência e assédio no mundo do trabalho os comportamentos e as práticas inaceitáveis, ou as ameaças de praticá-los, que ocorram uma única vez ou de forma repetida e que visem causar, causem ou possam causar dano físico, psicológico, sexual ou econômico. Fala-se em assédio institucional quando a própria organização produz, tolera ou naturaliza essa violência, inclusive por omissão. A Convenção ainda não foi ratificada pelo Brasil e serve aqui como referência; no direito interno, a Lei nº 14.540/2023 instituiu programa de prevenção e enfrentamento ao assédio sexual na administração pública. Para o plano, a consequência é direta: quem sofre assédio precisa de proteção antes de qualquer conversa.']};
+const FONTES22={origem:'Teixeira (2026), Revista Brasileira de Educação Médica.',assedio:'Convenção nº 190 da OIT (2019), ainda não ratificada pelo Brasil; Lei nº 14.540/2023.'};
+const INTRO22=[['aprimorado após as discussões em grupo e o debate com as demais equipes','aprimorado após as discussões em grupo, a apresentação às demais equipes e a avaliação por pares'],
+ ['Nos anexos estão o mapa de atores, o plano completo, o fluxograma de mediação e a planilha de indicadores.','Nos anexos estão o mapa de atores, o plano completo, o fluxograma de mediação, a planilha de indicadores e o vídeo em cordel animado produzido para a apresentação.']];
+const FRES22=`Esta seção descreve a solução aprimorada após as discussões do grupo e a apresentação de 5 de dezembro, quando as demais equipes avaliaram o produto. Mantém-se a lógica de três tempos, proteger primeiro, mediar depois e governar junto. A construção contou com uma ferramenta própria, o Painel do Caso Caatinga Velha, que reuniu o material do caso, o mapa de atores, os conceitos, a biblioteca de referências e o plano em versões sucessivas, além de gerar o fluxograma e a planilha de indicadores reproduzidos nos anexos.
+Na avaliação por pares, as equipes destacaram a criatividade do produto, a linguagem acessível do cordel, a valorização da cultura popular e as garantias de proteção previstas para as vítimas; uma delas registrou não ter críticas a fazer. Três observações, contudo, pediam ajuste: o plano foi considerado muito amplo, faltava resposta para os riscos que o próprio grupo apontava e o financiamento carecia de referências federais. Cada uma motivou uma mudança nesta versão.
+Para responder à amplitude, o plano passa a distinguir um núcleo mínimo, indispensável nos primeiros 90 dias, das medidas que dependem dele. Compõem esse núcleo a proteção imediata das vítimas de assédio, o pedido de suspensão do prazo da notificação com salvo-conduto, a mesa de mediação, o canal de denúncia e o termo de cooperação, e nenhuma dessas medidas exige orçamento novo. Reativação da Farmácia Viva, rubrica própria na Programação Anual de Saúde e registro do saber pela comunidade formam a segunda etapa, que só avança se a primeira estiver de pé. Os riscos ganharam um quadro próprio, com a resposta prevista para cada um (subseção 3.8), e o financiamento passou a indicar as fontes federais disponíveis (subseção 3.5).`;
+const P5_FIN_OLD='Financiamento e sustentabilidade: com R$ 0,00 na LOA 2024 e a proposta de R$ 50 mil anuais já arquivada, o plano começa pelo que custa pouco, como insumos de auriculoterapia, ventosas adequadas e horas protegidas para formação. No exercício seguinte, a rubrica própria entra na Programação Anual de Saúde, aprovada no Conselho Municipal, com recursos complementares da atenção primária, emendas parlamentares, editais federais de plantas medicinais e Farmácia Viva e parceria com a universidade. Inscrever o arranjo no Plano Municipal de Saúde é o que permite que ele sobreviva à troca de gestão.';
+const P5_FIN_NEW='Financiamento e sustentabilidade: com R$ 0,00 na LOA 2024 e a proposta de R$ 50 mil anuais já arquivada, o plano começa pelo que custa pouco, como insumos de auriculoterapia, ventosas adequadas e horas protegidas para formação, cobertos pelo custeio da atenção primária. A PNPIC não conta com incentivo federal próprio, e as práticas são custeadas, em regra, com os recursos gerais da atenção primária; há, porém, linhas federais que o município pode buscar. No âmbito da Política Nacional de Plantas Medicinais e Fitoterápicos, o Ministério da Saúde publica editais para estruturar Farmácias Vivas, e no edital de 2022 o apoio variava de R$ 700 mil a R$ 1 milhão por projeto (CONSELHO NACIONAL DE SECRETÁRIOS DE SAÚDE, 2022), valor que permitiria reativar a Farmácia Viva do Riacho do Meio sem depender só do orçamento municipal. No exercício seguinte, a rubrica própria entra na Programação Anual de Saúde, aprovada no Conselho Municipal, complementada por emendas parlamentares e pela parceria com a universidade. Inscrever o arranjo no Plano Municipal de Saúde é o que permite que ele sobreviva à troca de gestão.';
+const P8_ADD='Há ainda um limite na própria base do plano. Segundo o Ministério da Saúde, rezadeiras, raizeiros e curandeiros de comunidades tradicionais não fazem parte da PNPIC, que abrange práticas realizadas por profissionais de saúde (BRASIL, 2025). Apoiar o reconhecimento de Dona Margarida apenas na política de PICs seria, portanto, frágil. Por isso o plano o sustenta também na Convenção nº 169 da OIT, na Política Nacional de Plantas Medicinais e Fitoterápicos e na Lei nº 13.123/2015, e trata a comissão do Conselho Local como espaço de diálogo entre saberes, e não de enquadramento do saber tradicional como prática profissional.';
+const P8_ANCHOR='Recomendações:';
+const RISCOS_TXT='Para que os desafios não fiquem apenas nomeados, o Quadro 1 associa cada risco de implementação a uma resposta já prevista no plano e a um responsável.';
+const RISCOS=[
+ ['Secretário não responde às deliberações ou não assina o termo','Prazo de resposta para cada deliberação, notificação formal e acionamento do Ministério Público; inscrição do arranjo no Plano Municipal de Saúde','Conselho Local e MP'],
+ ['Vigilância retoma autuações durante a mediação','Recomendação do MP pela suspensão do prazo; salvo-conduto aprovado no Conselho; autuação só diante de risco sanitário concreto','MP e Vigilância Sanitária'],
+ ['Retaliação contra vítimas e testemunhas','Canal sigiloso fora da chefia imediata; cláusula de não retaliação no termo; acompanhamento do sindicato','Ouvidoria, Comissão de Ética e sindicato'],
+ ['Apuração do assédio arquivada ou sem conclusão','Prazo para concluir e retorno às partes; procedimento do MP sobre assédio institucional já aberto','Comissão de Ética e MP'],
+ ['Resistência do corpo clínico','Convite ao Dr. Ricardo para o protocolo de segurança sobre interações medicamentosas; formação em horário protegido','Coordenação da Atenção Básica'],
+ ['Afastamentos interrompem a oferta de PICs','Dra. Renata assume horas de auriculoterapia no NASF-AB; meta de seis profissionais capacitados','Coordenação da Atenção Básica'],
+ ['Rotatividade de profissionais e de gerência','Regras fixadas no termo e no Plano Municipal, e não em pessoas; formação permanente para quem chega','SMS e Conselho Local'],
+ ['Dona Margarida ou o quilombo recusam a mesa','Conversa prévia em casa, com pessoas de confiança; nenhuma medida sem consulta à comunidade (Convenção nº 169 da OIT)','Mediador e Conselho Local'],
+ ['Folclorização ou apropriação do saber tradicional','Registro feito e controlado pela comunidade, com consentimento (Lei nº 13.123/2015)','Comunidade e comissão de PICs'],
+ ['Falta de recursos para a segunda etapa','Núcleo mínimo sem custo novo; editais federais de Farmácia Viva; rubrica própria na Programação Anual de Saúde','SMS e Conselho Municipal']];
+const REFS22=[
+ {tipo:'online',autores:'BRASIL. Ministério da Saúde. Núcleo Técnico de Gestão da PNPIC',inst:true,titulo:'Política Nacional de Práticas Integrativas e Complementares no SUS',local:'Brasília, DF',editora:'Conselho Nacional de Saúde',ano:'2025',url:'https://www.gov.br/conselho-nacional-de-saude/pt-br/reunioes-do-conselho/copy_of_resumos-executivos/366a-reuniao-ordinaria/item-06/pnpic_cns_maio2025.pdf',acesso:'2026-12-08',nota:'Apresentação na 366ª Reunião Ordinária do Conselho Nacional de Saúde (maio de 2025). Distingue os saberes tradicionais e populares, que não fazem parte da PNPIC, das práticas realizadas por profissionais de saúde.',c:['pnpic']},
+ {tipo:'online',autores:'CONSELHO NACIONAL DE SECRETÁRIOS DE SAÚDE (Brasil)',inst:true,titulo:'Seleção de projetos de estruturação de Farmácias Vivas',local:'Brasília, DF',editora:'CONASS',ano:'2022',url:'https://www.conass.org.br/?p=32666',acesso:'2026-12-08',nota:'Edital do Ministério da Saúde de 2022: de R$ 700 mil a R$ 1 milhão por projeto.',c:['pnpic']}];
+const FLX_FIX=['Caatinga Velhaa','Caatinga Velha'];
+const GERENTE_FIX=['A troca de gerência é uma janela: as atribuições do novo gerente devem incluir','O pedido de transferência da gerente abre uma janela: as atribuições de quem assumir devem incluir'];
 /* ---------- estado ---------- */
 const KEY='painel-caatinga-velha-v1';
 let S={mapa:{},banca:{},conc:{},extra:{},rel:{},papeis:{},crono:{},entregas:{},refs:{},planos:{},versoes:{},fatos:{},apres:{},rot:{},ind:{},flx:{}};
@@ -2255,6 +2295,7 @@ async function pull(){ if(!WEB||document.hidden)return;
     if(firstPull&&(R.meta&&R.meta.seed19)!==SEED19_V){seed19(true);queue.set('meta/seed19',SEED19_V)}
     if(firstPull&&(R.meta&&R.meta.seed20)!==SEED20_V){seed20(true);queue.set('meta/seed20',SEED20_V);flxRedraw()}
     if(firstPull&&(R.meta&&R.meta.seed21)!==SEED21_V){seed21(true);queue.set('meta/seed21',SEED21_V)}
+    if(firstPull&&(R.meta&&R.meta.seed22)!==SEED22_V){seed22(true);queue.set('meta/seed22',SEED22_V)}
     for(const k in R.banca||{}) if(!pending('banca/'+k)) S.banca[k]=R.banca[k];
     const before=Object.keys(S.extra).sort().join(), ex={};
     for(const id in R.extra||{}) ex[id]=pending('extra/'+id)?S.extra[id]:R.extra[id];
@@ -2531,7 +2572,7 @@ function liveData(){const ps=sorted('papeis').map(x=>x[1]);const r=S.rel||{};con
 function finalData(){const r=S.rel||{};const cs=allConc();const sint=id=>((S.conc[id]||{}).sintese||'').trim();
  const POST={fav:'Favorável',amb:'Ambivalente',con:'Contrária'};
  return {intro:r.fIntro||'',refIntro:FINAL_REF_INTRO,res:r.fRes||'',mapaTxt:r.fMapa||'',cidade:r.cidade||'Juazeiro',professor:r.professor||'',problemaN:r.problemaN||'',
-  link:String(rotInfo().ferramentaLink||'').trim(),
+  link:String(rotInfo().ferramentaLink||'').trim(),video:String(r.video||'').trim(),
   ref:FINAL_REF_SECS.map(([t,ids])=>[t,ids.filter(id=>cs.some(k=>k.id===id)&&sint(id)).map(sint)]).filter(x=>x[1].length),
   plano:Object.fromEntries(COMPS.map(c=>[c.id,[c.t,pl(c.id).texto||'']])),
   mapa:MA.map(a=>{const x=m(a.id);return {n:a.curto,p:x.poder||'',i:x.interesse||'',s:x.postura||'',int:x.int||'',est:x.est||'',ali:x.ali||'',opo:x.opo||''}}),
@@ -2571,14 +2612,14 @@ function finalHTML(d){const f=d.final;const ano=(String(d.data||todayISO()).matc
  <p style="${P};text-align:left;margin:10pt 0 4pt"><b>Componentes do grupo:</b></p>${tbl(['Nome','Papel'],d.componentes||[],['66%','34%'],11)}
  <p style="${P};text-align:left;margin:10pt 0 2pt"><b>Grupo nº:</b> ${esc(d.grupo)} &nbsp;&nbsp; <b>Problema nº:</b> ${esc(f.problemaN)} &nbsp;&nbsp; <b>Data de entrega:</b> ${fmtD(d.data)}</p>
  <p style="font-size:12pt;font-weight:bold;text-align:center;margin:24pt 0 12pt">SUMÁRIO</p>`;
- const sum=[['1','Introdução'],['2','Referencial teórico'],...f.ref.map((r,i)=>['2.'+(i+1),r[0]]),['3','Resultado'],...FINAL_RES_SECS.map((r,i)=>['3.'+(i+1),r[0]]),['4','Referências'],...((d.cons||[]).length?[['','Obras consultadas']]:[]),['','Anexo A – Mapa de atores'],['','Anexo B – Plano de Mediação e Governança Colaborativa'],['','Anexo C – Fluxograma de mediação'],['','Anexo D – Planilha de indicadores']];
+ const sum=[['1','Introdução'],['2','Referencial teórico'],...f.ref.map((r,i)=>['2.'+(i+1),r[0]]),['3','Resultado'],...FINAL_RES_SECS.map((r,i)=>['3.'+(i+1),r[0]]),['4','Referências'],...((d.cons||[]).length?[['','Obras consultadas']]:[]),['','Anexo A – Mapa de atores'],['','Anexo B – Plano de Mediação e Governança Colaborativa'],['','Anexo C – Fluxograma de mediação'],['','Anexo D – Planilha de indicadores'],...((f.video||f.link)?[['','Anexo E – Vídeo e ferramenta de apoio']]:[])];
  s+=sum.map(([n,t])=>`<p style="font-size:12pt;line-height:1.5;margin:0;${n.includes('.')?'padding-left:1cm':'font-weight:'+(n?'bold':'normal')}">${n?n+' ':''}${n&&!n.includes('.')?esc(t.toUpperCase()):esc(t)}</p>`).join('');
  /* corpo */
  s+=BR+H1('1 Introdução')+pp(f.intro);
  s+=BR+H1('2 Referencial teórico')+pp(f.refIntro)+f.ref.map(([t,ps],i)=>H2('2.'+(i+1)+' '+t)+ps.map(pp).join('')).join('');
  s+=BR+H1('3 Resultado')+pp(f.res);
  const anx=t=>String(t||'').replace(/Anexo 1\b/g,'Anexo A').replace(/Anexo 2\b/g,'Anexo C').replace(/Anexo 3\b/g,'Anexo D');
- FINAL_RES_SECS.forEach(([t,k],i)=>{s+=H2('3.'+(i+1)+' '+t);s+=k==='mapa'?mapaRes:pp(anx((f.plano[k]||[])[1]))});
+ FINAL_RES_SECS.forEach(([t,k],i)=>{s+=H2('3.'+(i+1)+' '+t);s+=k==='mapa'?mapaRes:pp(anx((f.plano[k]||[])[1]));if(k==='p8'&&typeof RISCOS!=='undefined')s+=pp(RISCOS_TXT)+quadro('Riscos de implementação e respostas previstas',['Risco','Resposta prevista','Responsável'],RISCOS,['30%','48%','22%'],9)});
  if(f.link)s+=`<p style="${P};text-indent:1.25cm">O Painel do Caso Caatinga Velha pode ser acessado em: ${esc(f.link)}.</p>`;
  s+=BR+`<p style="font-size:12pt;font-weight:bold;text-align:center;margin:0 0 12pt">4 REFERÊNCIAS</p>`+(d.refs||[]).map(r=>`<p style="font-size:12pt;line-height:1;margin:0 0 12pt;text-align:left">${r}</p>`).join('')+consHTML(d.cons||[],'font-size:12pt');
  /* anexos */
@@ -2587,6 +2628,7 @@ function finalHTML(d){const f=d.final;const ano=(String(d.data||todayISO()).matc
  s+=AN('B','Plano de Mediação e Governança Colaborativa')+COMPS.map((c,i)=>H2((i+1)+' '+c.t)+(c.id==='p9'?pp('Os anexos do plano correspondem, neste relatório, ao Anexo A (mapa de atores), ao Anexo C (fluxograma de mediação) e ao Anexo D (planilha de indicadores).'):pp(anx((f.plano[c.id]||[])[1])))).join('');
  s+=AN('C','Fluxograma de mediação')+figura('Fluxograma da mediação em duas trilhas',`<div style="max-width:15cm;margin:0 auto">${f.fluxo}</div>`);
  s+=AN('D','Planilha de indicadores')+quadro('Indicadores de monitoramento do plano',['Indicador','Ponto de partida','Meta','Periodicidade','Prazo','Fonte','Responsável'],f.ind,['20%','15%','17%','11%','10%','13%','14%'],9);
+ if(f.video||f.link)s+=AN('E','Vídeo e ferramenta de apoio')+(f.video?pp('Vídeo em cordel animado produzido pela equipe para a apresentação do plano à comunidade, dirigido ao Quilombo do Baixio das Mulheres e a Dona Margarida. Disponível em: '+f.video+'.'):'')+(f.link?pp('Painel do Caso Caatinga Velha, ferramenta de apoio construída pela equipe para o estudo do caso e a escrita coletiva. Disponível em: '+f.link+'.'):'');
  return s+'</div>'}
 const POSTN=k=>({fav:'Favorável',amb:'Ambivalente',con:'Contrária'})[k]||'';
 /* documento no padrão ABNT: Times New Roman 12, entrelinha 1,5, quadros com título acima e fonte abaixo, sem fundo e sem linhas verticais */
@@ -3327,6 +3369,29 @@ function seed21(web){const q=(p,v)=>{if(web)queue.set(p,v)};if(!S.rot)S.rot={};c
  if(web)queue.set('backup/antes-30-11',bk);else S.backup3011=bk;
  if(web){syncBound();drawRefs();updateConcRefs();renderPreview();progress()}}
 
+/* 08/12: relatório final após a avaliação por pares. O anterior fica em backup/antes-08-12. */
+function seed22(web){const q=(p,v)=>{if(web)queue.set(p,v)};if(!S.rel)S.rel={};if(!S.conc)S.conc={};if(!S.refs)S.refs={};if(!S.planos)S.planos={};
+ const R0=S.rel,bk={quando:new Date().toISOString(),rel:{fIntro:R0.fIntro||'',fRes:R0.fRes||'',data:R0.data||''},conc:{},planos:{},refs:{},mapa:{},flx:{}};
+ const setR=(k,v)=>{R0[k]=v;q('rel/'+k,v)};
+ setR('professor',PROF_V);setR('video',VIDEO_LINK);setR('data',ENTREGA_FINAL);
+ let fi=String(R0.fIntro||'');INTRO22.forEach(([a,b])=>{fi=fi.split(a).join(b)});if(fi!==R0.fIntro)setR('fIntro',fi);
+ setR('fRes',FRES22);
+ for(const id in SINT22){const c=S.conc[id];if(!c)continue;const [a,b]=SINT22[id];let v=String(c.sintese||'');const v0=v;
+  if(a!==null)v=v.split(a).join(b);else if(/Moore|Hirigoyen/.test(v))v=b;
+  if(v!==v0){bk.conc[id]={sintese:v0,fontes:c.fontes||''};c.sintese=v;q('conc/'+id+'/sintese',v)}}
+ for(const id in FONTES22){const c=S.conc[id];if(!c)continue;if(c.fontes!==FONTES22[id]){bk.conc[id]=Object.assign(bk.conc[id]||{},{fontes:c.fontes||''});c.fontes=FONTES22[id];q('conc/'+id+'/fontes',c.fontes)}}
+ const pl=id=>S.planos[id]||(S.planos[id]={});
+ const p5=pl('p5'),t5=String(p5.texto||'');if(t5.includes(P5_FIN_OLD)){bk.planos.p5=t5;p5.texto=t5.split(P5_FIN_OLD).join(P5_FIN_NEW);q('planos/p5/texto',p5.texto)}
+ const p8=pl('p8'),t8=String(p8.texto||'');if(!t8.includes('não fazem parte da PNPIC')){bk.planos.p8=t8;const i=t8.indexOf(P8_ANCHOR);p8.texto=i>0?t8.slice(0,i)+P8_ADD+'\n'+t8.slice(i):t8+'\n'+P8_ADD;q('planos/p8/texto',p8.texto)}
+ const all=Object.entries(S.refs).filter(([,r])=>r&&r.titulo);
+ REFS_TIRAR.forEach(t=>{const h=all.find(([,r])=>norm(r.titulo)===norm(t));if(!h)return;bk.refs[h[0]]=clone(h[1]);delete S.refs[h[0]];q('refs/'+h[0],null)});
+ REFS22.forEach(r=>{if(all.some(([,x])=>norm(x.titulo)===norm(r.titulo)))return;const o=clone(r);const cs={};(o.c||[]).forEach(id=>{cs[id]=true});delete o.c;
+  Object.assign(o,{conceitos:cs,criado:todayISO(),por:'',lidos:{},importado:IMPORT_V,conferir:false,confPor:'busca online em 08/12/2026'});const id=IMPORT_V+'-f'+uid();S.refs[id]=o;q('refs/'+id,o)});
+ for(const [id,x] of Object.entries(S.flx||{})){if(x&&typeof x.t==='string'&&x.t.includes(FLX_FIX[0])){bk.flx[id]=x.t;x.t=x.t.split(FLX_FIX[0]).join(FLX_FIX[1]);q('flx/'+id+'/t',x.t)}}
+ const g=(S.mapa||{}).gerente;if(g&&String(g.est||'').includes(GERENTE_FIX[0])){bk.mapa.gerente=g.est;g.est=g.est.split(GERENTE_FIX[0]).join(GERENTE_FIX[1]);q('mapa/gerente/est',g.est)}
+ if(web)queue.set('backup/antes-08-12',bk);else S.backup0812=bk;
+ if(web){syncBound();drawRefs();updateConcRefs();drawPlanos();renderPreview();progress();if(typeof flxRedraw==='function')flxRedraw()}}
+
 /* ====================== 29/11: fluxograma montado por caixas (pai, filho, ordem) ====================== */
 var FLX_ESTILOS=[['escura','Caixa escura'],['laranja','Caixa laranja'],['verde','Caixa verde'],['neutra','Caixa neutra'],['tracejada','Caixa tracejada'],['tlaranja','Título laranja, sem caixa'],['tverde','Título verde, sem caixa']];
 function flxList(){return Object.entries(S.flx||{}).filter(([,x])=>x&&typeof x==='object')}
@@ -3497,6 +3562,7 @@ if(!CONFIG.dbUrl&&S.seed18!==SEED18_V){seed18(false);S.seed18=SEED18_V;saveLocal
 if(!CONFIG.dbUrl&&S.seed19!==SEED19_V){seed19(false);S.seed19=SEED19_V;saveLocal()}
 if(!CONFIG.dbUrl&&S.seed20!==SEED20_V){seed20(false);S.seed20=SEED20_V;saveLocal()}
 if(!CONFIG.dbUrl&&S.seed21!==SEED21_V){seed21(false);S.seed21=SEED21_V;saveLocal()}
+if(!CONFIG.dbUrl&&S.seed22!==SEED22_V){seed22(false);S.seed22=SEED22_V;saveLocal()}
 drawSecs();drawRelEdit();drawEntregas();renderPreview();drawRefs();updateHero();
 drawPlanos();drawApres();drawFlxEd();drawFluxo();drawTL();drawHist();drawMM();homeCounts();justState();drawEntrega();drawInd();
 drawGroups();drawActors();drawSig();drawForms();drawMatrix();drawConc();showQ();drawBTable();progress();route();
