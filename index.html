@@ -551,13 +551,13 @@ textarea.big{min-height:130px}
 </head>
 <body>
 <div class="util"><div class="inner">
-  <span class="ulong">ADMT0346 · Gestão de Conflitos · PBL · <b>Próxima entrega: roteiro e link do material complementar até 02/12</b></span><a class="ushort" href="#inicio"><b>Painel Caatinga Velha</b></a>
+  <span class="ulong">ADMT0346 · Gestão de Conflitos · PBL · <b>Próxima entrega: entrega final e formulários individuais até 11/12</b></span><a class="ushort" href="#inicio"><b>Painel Caatinga Velha</b></a>
   <span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="sync"><i class="dot" id="syncDot" aria-hidden="true"></i><span id="saveState">Salvo neste navegador</span></span><button id="btnBackup" type="button">Salvar e compartilhar</button></span>
 </div></div>
 <div class="bar"><div class="inner">
   <a class="brand" href="#inicio">Painel do Caso Caatinga Velha</a>
   <nav class="pill" aria-label="Seções do painel">
-    <i class="ind" aria-hidden="true"></i><a href="#inicio">Início</a><a href="#historia">História</a><a href="#mapa-mental">Mapa mental</a><a href="#fichas">Fichas</a><a href="#mapa">Mapa de atores</a><a href="#fluxograma">Fluxograma</a><a href="#indicadores">Indicadores</a><a href="#linha-do-tempo">Linha do tempo</a><a href="#dados">Dados</a><a href="#siglas">Siglas</a><a href="#banca">Debate</a><a href="#conceitos">Conceitos</a><a href="#referencias">Referências</a><a href="#propostas">Propostas</a><a href="#apresentacao">Apresentação</a><a href="#entrega">Entrega 02/12</a><a href="#relatorio">Relatório</a>
+    <i class="ind" aria-hidden="true"></i><a href="#inicio">Início</a><a href="#historia">História</a><a href="#mapa-mental">Mapa mental</a><a href="#fichas">Fichas</a><a href="#mapa">Mapa de atores</a><a href="#fluxograma">Fluxograma</a><a href="#indicadores">Indicadores</a><a href="#linha-do-tempo">Linha do tempo</a><a href="#dados">Dados</a><a href="#siglas">Siglas</a><a href="#banca">Debate</a><a href="#conceitos">Conceitos</a><a href="#referencias">Referências</a><a href="#propostas">Propostas</a><a href="#apresentacao">Apresentação</a><a href="#entrega">Entrega 02/12</a>
   </nav>
 </div></div>
 
@@ -595,7 +595,6 @@ textarea.big{min-height:130px}
       <a class="work" href="#referencias"><span class="kicker">Preencher</span><h3>Referências</h3><p>Arquivos e links da pesquisa, com a referência em ABNT.</p><span class="prog"><span id="pRefs"></span><span>abrir</span></span></a>
       <a class="work" href="#propostas"><span class="kicker">Preencher</span><h3>Propostas</h3><p>Planos de mediação e de governança, parte por parte.</p><span class="prog"><span id="pProp"></span><span>abrir</span></span></a>
       <a class="work" href="#apresentacao"><span class="kicker">Preencher</span><h3>Apresentação</h3><p>Síntese do plano em slides, para o material complementar.</p><span class="prog"><span id="pApres"></span><span>abrir</span></span></a>
-      <a class="work" href="#relatorio"><span class="kicker">Preencher</span><h3>Relatório</h3><p>Cronograma com status e o relatório pronto para entregar.</p><span class="prog"><span id="pRel"></span><span>abrir</span></span></a>
     </div>
   </div>
   <div class="block tight" style="padding-top:34px"><div class="inner">
@@ -621,7 +620,6 @@ textarea.big{min-height:130px}
     </div>
   </div></div>
   <div class="block tight" style="padding-top:44px"><div class="inner pair">
-    <a class="p1" href="#relatorio"><span class="kicker">Relatório do grupo</span><h3>Pronto sempre que o professor pedir</h3><p>Montado a partir do painel, com o cronograma e os status em dia. Copie para o Google Docs ou salve em PDF.</p></a>
     <a class="p2" href="#mapa-mental"><span class="kicker">Para entender rápido</span><h3>O caso inteiro em um mapa mental</h3><p>Oito ramos, do território à proposta, cada um com a explicação do que significa para o grupo.</p></a>
   </div></div>
 </section>
@@ -925,6 +923,46 @@ textarea.big{min-height:130px}
   <div class="mmlist" id="mmList"></div>
 </div></section>
 
+<section class="view" id="v-final"><div class="inner">
+  <div class="sechead"><div><div class="kicker">Preencher · até 11/12</div><h2>Relatório Final</h2></div><p>O relatório inteiro numa tela, na ordem do template: introdução (10 pontos), referencial teórico (16), resultado (40) e referências (4), com os anexos. Os campos são os mesmos das outras abas: mudar aqui a síntese de um conceito ou uma parte do plano muda lá também. Ao terminar, baixem o Word já formatado em ABNT.</p></div>
+  <div class="split rev">
+    <div class="stack" id="finForm">
+      <details class="card" open><summary><span>Identificação (capa, folha de rosto e dados do grupo)</span></summary>
+        <div class="mrow"><label class="f w2">Professor(a)<input type="text" data-p="rel/professor"></label><label class="f w2">Cidade da capa<input type="text" data-p="rel/cidade"></label></div>
+        <div class="mrow"><label class="f w2">Grupo nº<input type="text" data-p="rel/grupo"></label><label class="f w2">Problema nº<input type="text" data-p="rel/problemaN"></label><label class="f w2">Data de entrega<input type="date" data-p="rel/data"></label></div>
+        <p class="muted" style="margin:6px 0 0">Os nomes e papéis vêm da aba Relatório, em “Papéis do grupo”.</p></details>
+      <details class="card" open><summary><span>1 · Introdução (10 pontos)</span></summary>
+        <p class="muted" style="margin:4px 0 10px">Contexto do território, como o conflito se manifestou, por que é relevante para a gestão pública e o SUS, o que o relatório apresenta e como está organizado.</p>
+        <label class="f">Introdução<textarea data-p="rel/fIntro" style="min-height:320px"></textarea></label></details>
+      <details class="card"><summary><span>2 · Referencial teórico (16 pontos)</span></summary>
+        <label class="f">Parágrafo de abertura<textarea data-p="rel/fRefIntro" style="min-height:90px"></textarea></label>
+        <div id="finRef"></div></details>
+      <details class="card"><summary><span>3 · Resultado (40 pontos)</span></summary>
+        <p class="muted" style="margin:4px 0 10px">A solução aprimorada após as discussões e a avaliação por pares, nos oito itens do template. As figuras e os quadros (matriz de atores, riscos) entram sozinhos no documento.</p>
+        <label class="f">Abertura do Resultado (o que mudou após a avaliação por pares)<textarea data-p="rel/fRes" style="min-height:300px"></textarea></label>
+        <div id="finRes"></div></details>
+      <details class="card"><summary><span>4 · Referências (4 pontos)</span></summary>
+        <p class="muted" style="margin:4px 0 10px">Vêm da aba <a href="#referencias">Referências</a>, em ABNT. Toda obra da lista precisa aparecer citada no texto; as que não forem citadas devem ser marcadas como “não citada” e vão para Obras consultadas.</p><div id="finRefs" class="hist" style="max-width:none;font-size:14px"></div></details>
+      <details class="card"><summary><span>Anexos</span></summary>
+        <p class="muted" style="margin:4px 0 10px">A: <a href="#mapa">Mapa de atores</a>. B: o plano completo, da aba <a href="#propostas">Propostas</a>. C: <a href="#fluxograma">Fluxograma</a>. D: <a href="#indicadores">Indicadores</a>. E: vídeo e ferramenta de apoio, abaixo.</p>
+        <label class="f">Link do vídeo<input type="text" data-p="rel/video" placeholder="https://"></label>
+        <label class="f">Anexo E: descrição do vídeo<textarea data-p="rel/fAnexoVideo" style="min-height:80px"></textarea></label>
+        <label class="f">Anexo E: descrição do painel (o link vem da Entrega 02/12)<textarea data-p="rel/fAnexoPainel" style="min-height:70px"></textarea></label></details>
+    </div>
+    <div class="aside">
+      <div class="card stack" style="gap:8px">
+        <div class="kicker">Documento do Relatório Final</div>
+        <p class="muted" style="margin:0" id="finStatus"></p>
+        <button class="btn primary" id="finWord" type="button">Baixar Word (.docx)</button>
+        <button class="btn" id="finPrint" type="button">Imprimir em PDF</button>
+        <button class="btn" id="finPrev" type="button">Ver prévia</button>
+        <p class="muted" style="margin:0;font-size:13px">O Word sai com capa, folha de rosto, sumário automático, numeração de páginas, figuras e quadros. Ao abrir no Word, aceite atualizar o sumário para preencher as páginas. No Google Docs, use Arquivo › Abrir › Fazer upload.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card" id="finDocWrap" hidden style="margin-top:18px"><div class="toolbar" style="justify-content:space-between"><b>Prévia</b><button class="btn" id="finClose" type="button">Fechar prévia</button></div><div id="finDoc" class="reportdoc" style="margin-top:12px"></div></div>
+</div></section>
+
 <section class="view" id="v-entrega"><div class="inner">
   <div class="sechead"><div><div class="kicker">Preencher · até 02/12</div><h2>Roteiro da Apresentação e Material Complementar</h2></div><p>Documento escrito com o conteúdo do produto, avaliado em 20 pontos: problema formulado (4), conceitos teóricos pesquisados (6), solução proposta (8) e referências (2). Vai por um único envio da equipe no Google Forms, até 02/12, com o link do material complementar. O produto é livre e a inovação conta. O que for editado aqui muda também nas outras abas.</p></div>
   <div class="split rev">
@@ -988,7 +1026,7 @@ textarea.big{min-height:130px}
 <footer><div class="inner foot">
   <div><div class="brand">Painel do Caso Caatinga Velha</div><p style="margin-top:8px;max-width:44ch">Material de apoio do grupo para a disciplina ADMT0346, PPGDiDeS/UNIVASF. Os dados do caso são fictícios e vêm do material da disciplina.</p></div>
   <div class="col"><span class="kicker">Consultar</span><a href="#historia">História completa</a><a href="#mapa-mental">Mapa mental</a><a href="#fichas">Fichas dos atores</a><a href="#linha-do-tempo">Linha do tempo</a><a href="#dados">Dados do caso</a><a href="#siglas">Siglas e termos</a></div>
-  <div class="col"><span class="kicker">Preencher</span><a href="#mapa">Mapa de atores</a><a href="#banca">Preparação para o debate</a><a href="#conceitos">Conceitos</a><a href="#referencias">Referências</a><a href="#propostas">Propostas</a><a href="#apresentacao">Apresentação</a><a href="#entrega">Entrega 02/12</a><a href="#relatorio">Relatório</a></div>
+  <div class="col"><span class="kicker">Preencher</span><a href="#mapa">Mapa de atores</a><a href="#banca">Preparação para o debate</a><a href="#conceitos">Conceitos</a><a href="#referencias">Referências</a><a href="#propostas">Propostas</a><a href="#apresentacao">Apresentação</a><a href="#entrega">Entrega 02/12</a></div>
   <div class="col"><span class="kicker">Entregas</span><span>Relatório Parcial · entregue 15/11</span><span>Roteiro e material · 02/12</span><span>Apresentação · 05/12</span><span>Relatório Final · 07 a 11/12</span></div>
 </div></footer>
 
@@ -2212,6 +2250,11 @@ const REFS22=[
  {tipo:'online',autores:'CONSELHO NACIONAL DE SECRETÁRIOS DE SAÚDE (Brasil)',inst:true,titulo:'Seleção de projetos de estruturação de Farmácias Vivas',local:'Brasília, DF',editora:'CONASS',ano:'2022',url:'https://www.conass.org.br/?p=32666',acesso:'2026-12-08',nota:'Edital do Ministério da Saúde de 2022: de R$ 700 mil a R$ 1 milhão por projeto.',c:['pnpic']}];
 const FLX_FIX=['Caatinga Velhaa','Caatinga Velha'];
 const GERENTE_FIX=['A troca de gerência é uma janela: as atribuições do novo gerente devem incluir','O pedido de transferência da gerente abre uma janela: as atribuições de quem assumir devem incluir'];
+
+/* ====================== 09/12: aba Relatório Final e exportação em Word ====================== */
+const SEED23_V='s23';
+const FIN_VIDEO_TXT='Vídeo em cordel animado produzido pela equipe para a apresentação do plano à comunidade, dirigido ao Quilombo do Baixio das Mulheres e a Dona Margarida.';
+const FIN_PAINEL_TXT='Painel do Caso Caatinga Velha, ferramenta de apoio construída pela equipe para o estudo do caso e a escrita coletiva.';
 /* ---------- estado ---------- */
 const KEY='painel-caatinga-velha-v1';
 let S={mapa:{},banca:{},conc:{},extra:{},rel:{},papeis:{},crono:{},entregas:{},refs:{},planos:{},versoes:{},fatos:{},apres:{},rot:{},ind:{},flx:{}};
@@ -2296,6 +2339,7 @@ async function pull(){ if(!WEB||document.hidden)return;
     if(firstPull&&(R.meta&&R.meta.seed20)!==SEED20_V){seed20(true);queue.set('meta/seed20',SEED20_V);flxRedraw()}
     if(firstPull&&(R.meta&&R.meta.seed21)!==SEED21_V){seed21(true);queue.set('meta/seed21',SEED21_V)}
     if(firstPull&&(R.meta&&R.meta.seed22)!==SEED22_V){seed22(true);queue.set('meta/seed22',SEED22_V)}
+    if(firstPull&&(R.meta&&R.meta.seed23)!==SEED23_V){seed23(true);queue.set('meta/seed23',SEED23_V)}
     for(const k in R.banca||{}) if(!pending('banca/'+k)) S.banca[k]=R.banca[k];
     const before=Object.keys(S.extra).sort().join(), ex={};
     for(const id in R.extra||{}) ex[id]=pending('extra/'+id)?S.extra[id]:R.extra[id];
@@ -2311,14 +2355,14 @@ function refresh(extraChanged){ const act=document.activeElement;
   else document.querySelectorAll('[data-c]').forEach(e=>{if(e!==act){const v=c(e.dataset.c)[e.dataset.f]||'';if(e.value!==v)e.value=v}});
   const a=$('#bAns'); if(a&&a!==act){const v=S.banca[cur.k]||'';if(a.value!==v)a.value=v}
   if(extraChanged)drawRefFilter();
-  drawMatrix(); drawBTable(); concStatus(); refreshNew(); progress(); }
+  drawMatrix(); drawBTable(); concStatus(); refreshNew(); progress(); finRefresh(); }
 
 /* ---------- rotas ---------- */
-const VIEWS=['inicio','historia','mapa-mental','fichas','mapa','fluxograma','indicadores','linha-do-tempo','dados','siglas','banca','conceitos','referencias','propostas','apresentacao','entrega','relatorio'];
+const VIEWS=['inicio','historia','mapa-mental','fichas','mapa','fluxograma','indicadores','linha-do-tempo','dados','siglas','banca','conceitos','referencias','propostas','apresentacao','entrega','final','relatorio'];
 function route(){const h=location.hash.replace('#','');const v=VIEWS.includes(h)?h:'inicio';
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('nav.pill a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- window.scrollTo(0,0);moveInd();observeView(v);if(v==='propostas')refreshPlanos();}
+ window.scrollTo(0,0);moveInd();observeView(v);if(v==='propostas')refreshPlanos();if(v==='final')drawFinalEd();}
 window.addEventListener('hashchange',route);
 
 /* ---------- fichas ---------- */
@@ -2439,7 +2483,7 @@ function progress(){ $('#pMapa').textContent=MA.filter(placed).length+' de '+MA.
  const a=allConc();$('#pConc').textContent=a.filter(k=>cDone(k.id)===3).length+' de '+a.length+' completos';
  const nr=Object.keys(S.refs||{}).length;$('#pRefs').textContent=nr+(nr===1?' referência':' referências');
  $('#pProp').textContent=PLANOS.map(p=>p.curto+' '+maturidade(p.id)+'%').join(' · ');const na=apresList().length;$('#pApres').textContent=na+(na===1?' slide':' slides');
- const cs=Object.values(S.crono||{}).filter(x=>x&&typeof x==='object');$('#pRel').textContent=cs.filter(x=>x.status==='Concluído').length+' de '+cs.length+' ações concluídas' }
+ const cs=Object.values(S.crono||{}).filter(x=>x&&typeof x==='object');($('#pRel')||{}).textContent=cs.filter(x=>x.status==='Concluído').length+' de '+cs.length+' ações concluídas' }
 
 /* ---------- cópia de segurança ---------- */
 const dlg=$('#dlg');
@@ -2486,7 +2530,7 @@ function onBind(e){const t=e.target;if(!t||!t.dataset||!t.dataset.p)return;const
 document.addEventListener('input',onBind);document.addEventListener('change',onBind);
 function syncBound(){const act=document.activeElement;document.querySelectorAll('[data-p]').forEach(e=>{if(e===act)return;const v=getP(e.dataset.p);
  if(e.type==='checkbox')e.checked=!!v;else if(e.tagName==='SELECT'&&(v==null||v==='')){if(e.selectedIndex<0)e.selectedIndex=0;if(e.value!==e.options[0].value)e.selectedIndex=0}else{const s=v==null?'':String(v);if(e.value!==s)e.value=s}})}
-let prevT;function afterEdit(p){if(p.startsWith('planos/'))refreshPF();if(p.startsWith('apres/'))apresEdited(p);if(p.startsWith('rot/')||p.startsWith('conc/')||p.startsWith('rel/')||p.startsWith('ind/'))entEdited(p);if(p.startsWith('ind/'))indEdited(p);if(p.startsWith('crono/')){syncBound();cronoBadges();if(!/\/status$/.test(p))maybeHomeCrono()}if(p==='rel/problema')updateHero();relSummary();clearTimeout(prevT);prevT=setTimeout(renderPreview,250);progress()}
+let prevT;function afterEdit(p){finEdited(p);if(p.startsWith('planos/'))refreshPF();if(p.startsWith('apres/'))apresEdited(p);if(p.startsWith('rot/')||p.startsWith('conc/')||p.startsWith('rel/')||p.startsWith('ind/'))entEdited(p);if(p.startsWith('ind/'))indEdited(p);if(p.startsWith('crono/')){syncBound();cronoBadges();if(!/\/status$/.test(p))maybeHomeCrono()}if(p==='rel/problema')updateHero();relSummary();clearTimeout(prevT);prevT=setTimeout(renderPreview,250);progress()}
 
 /* ====================== relatório ====================== */
 let relSig='',viewing=null;
@@ -2571,7 +2615,9 @@ function liveData(){const ps=sorted('papeis').map(x=>x[1]);const r=S.rel||{};con
 /* Relatório Final (template da disciplina): capa, folha de rosto, identificação, sumário, 4 seções e anexos */
 function finalData(){const r=S.rel||{};const cs=allConc();const sint=id=>((S.conc[id]||{}).sintese||'').trim();
  const POST={fav:'Favorável',amb:'Ambivalente',con:'Contrária'};
- return {intro:r.fIntro||'',refIntro:FINAL_REF_INTRO,res:r.fRes||'',mapaTxt:r.fMapa||'',cidade:r.cidade||'Juazeiro',professor:r.professor||'',problemaN:r.problemaN||'',
+ const rk=String(r.riscos||'').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(x=>x.length>=3&&x[0]).map(x=>[x[0],x[1],x.slice(2).join(' | ')]);
+ return {riscosTxt:r.fRiscosTxt!=null?r.fRiscosTxt:RISCOS_TXT,riscos:r.riscos!=null?rk:RISCOS,videoTxt:r.fAnexoVideo!=null?r.fAnexoVideo:FIN_VIDEO_TXT,painelTxt:r.fAnexoPainel!=null?r.fAnexoPainel:FIN_PAINEL_TXT,
+  intro:r.fIntro||'',refIntro:r.fRefIntro!=null?r.fRefIntro:FINAL_REF_INTRO,res:r.fRes||'',mapaTxt:r.fMapa||'',cidade:r.cidade||'Juazeiro',professor:r.professor||'',problemaN:r.problemaN||'',
   link:String(rotInfo().ferramentaLink||'').trim(),video:String(r.video||'').trim(),
   ref:FINAL_REF_SECS.map(([t,ids])=>[t,ids.filter(id=>cs.some(k=>k.id===id)&&sint(id)).map(sint)]).filter(x=>x[1].length),
   plano:Object.fromEntries(COMPS.map(c=>[c.id,[c.t,pl(c.id).texto||'']])),
@@ -2619,7 +2665,7 @@ function finalHTML(d){const f=d.final;const ano=(String(d.data||todayISO()).matc
  s+=BR+H1('2 Referencial teórico')+pp(f.refIntro)+f.ref.map(([t,ps],i)=>H2('2.'+(i+1)+' '+t)+ps.map(pp).join('')).join('');
  s+=BR+H1('3 Resultado')+pp(f.res);
  const anx=t=>String(t||'').replace(/Anexo 1\b/g,'Anexo A').replace(/Anexo 2\b/g,'Anexo C').replace(/Anexo 3\b/g,'Anexo D');
- FINAL_RES_SECS.forEach(([t,k],i)=>{s+=H2('3.'+(i+1)+' '+t);s+=k==='mapa'?mapaRes:pp(anx((f.plano[k]||[])[1]));if(k==='p8'&&typeof RISCOS!=='undefined')s+=pp(RISCOS_TXT)+quadro('Riscos de implementação e respostas previstas',['Risco','Resposta prevista','Responsável'],RISCOS,['30%','48%','22%'],9)});
+ FINAL_RES_SECS.forEach(([t,k],i)=>{s+=H2('3.'+(i+1)+' '+t);s+=k==='mapa'?mapaRes:pp(anx((f.plano[k]||[])[1]));if(k==='p8'&&f.riscos.length)s+=pp(f.riscosTxt)+quadro('Riscos de implementação e respostas previstas',['Risco','Resposta prevista','Responsável'],f.riscos,['30%','48%','22%'],9)});
  if(f.link)s+=`<p style="${P};text-indent:1.25cm">O Painel do Caso Caatinga Velha pode ser acessado em: ${esc(f.link)}.</p>`;
  s+=BR+`<p style="font-size:12pt;font-weight:bold;text-align:center;margin:0 0 12pt">4 REFERÊNCIAS</p>`+(d.refs||[]).map(r=>`<p style="font-size:12pt;line-height:1;margin:0 0 12pt;text-align:left">${r}</p>`).join('')+consHTML(d.cons||[],'font-size:12pt');
  /* anexos */
@@ -2628,7 +2674,7 @@ function finalHTML(d){const f=d.final;const ano=(String(d.data||todayISO()).matc
  s+=AN('B','Plano de Mediação e Governança Colaborativa')+COMPS.map((c,i)=>H2((i+1)+' '+c.t)+(c.id==='p9'?pp('Os anexos do plano correspondem, neste relatório, ao Anexo A (mapa de atores), ao Anexo C (fluxograma de mediação) e ao Anexo D (planilha de indicadores).'):pp(anx((f.plano[c.id]||[])[1])))).join('');
  s+=AN('C','Fluxograma de mediação')+figura('Fluxograma da mediação em duas trilhas',`<div style="max-width:15cm;margin:0 auto">${f.fluxo}</div>`);
  s+=AN('D','Planilha de indicadores')+quadro('Indicadores de monitoramento do plano',['Indicador','Ponto de partida','Meta','Periodicidade','Prazo','Fonte','Responsável'],f.ind,['20%','15%','17%','11%','10%','13%','14%'],9);
- if(f.video||f.link)s+=AN('E','Vídeo e ferramenta de apoio')+(f.video?pp('Vídeo em cordel animado produzido pela equipe para a apresentação do plano à comunidade, dirigido ao Quilombo do Baixio das Mulheres e a Dona Margarida. Disponível em: '+f.video+'.'):'')+(f.link?pp('Painel do Caso Caatinga Velha, ferramenta de apoio construída pela equipe para o estudo do caso e a escrita coletiva. Disponível em: '+f.link+'.'):'');
+ if(f.video||f.link)s+=AN('E','Vídeo e ferramenta de apoio')+(f.video?pp(String(f.videoTxt).trim()+' Disponível em: '+f.video+'.'):'')+(f.link?pp(String(f.painelTxt).trim()+' Disponível em: '+f.link+'.'):'');
  return s+'</div>'}
 const POSTN=k=>({fav:'Favorável',amb:'Ambivalente',con:'Contrária'})[k]||'';
 /* documento no padrão ABNT: Times New Roman 12, entrelinha 1,5, quadros com título acima e fonte abaixo, sem fundo e sem linhas verticais */
@@ -3563,12 +3609,150 @@ if(!CONFIG.dbUrl&&S.seed19!==SEED19_V){seed19(false);S.seed19=SEED19_V;saveLocal
 if(!CONFIG.dbUrl&&S.seed20!==SEED20_V){seed20(false);S.seed20=SEED20_V;saveLocal()}
 if(!CONFIG.dbUrl&&S.seed21!==SEED21_V){seed21(false);S.seed21=SEED21_V;saveLocal()}
 if(!CONFIG.dbUrl&&S.seed22!==SEED22_V){seed22(false);S.seed22=SEED22_V;saveLocal()}
+if(!CONFIG.dbUrl&&S.seed23!==SEED23_V){seed23(false);S.seed23=SEED23_V;saveLocal()}
 drawSecs();drawRelEdit();drawEntregas();renderPreview();drawRefs();updateHero();
 drawPlanos();drawApres();drawFlxEd();drawFluxo();drawTL();drawHist();drawMM();homeCounts();justState();drawEntrega();drawInd();
 drawGroups();drawActors();drawSig();drawForms();drawMatrix();drawConc();showQ();drawBTable();progress();route();
 if(WEB){status('Conectando ao banco do grupo');pull();setInterval(pull,6000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});window.addEventListener('beforeunload',()=>{if(queue.size)flush()})}
 else status(canStore?'Salvo só neste navegador':'Este navegador não permite salvar');
 moveInd();
+
+
+/* ====================== aba Relatório Final (09/12) ====================== */
+function seed23(web){const q=(p,v)=>{if(web)queue.set(p,v)};if(!S.rel)S.rel={};const r=S.rel;
+ const put=(k,v)=>{if(r[k]==null||r[k]===''){r[k]=v;q('rel/'+k,v)}};
+ put('fRefIntro',FINAL_REF_INTRO);put('fRiscosTxt',RISCOS_TXT);put('riscos',RISCOS.map(x=>x.join(' | ')).join('\n'));put('fAnexoVideo',FIN_VIDEO_TXT);put('fAnexoPainel',FIN_PAINEL_TXT);
+ if(web)syncBound()}
+function finData(){const d=liveData();d.final=finalData();d.refs=refsCit().map(([,x])=>abnt(x));d.cons=refsCons();return d}
+function drawFinalEd(){const box=$('#finRef');if(!box)return;const cs=allConc();finSig=allConc().map(k=>k.id).join()+'|'+refsCit().length+'|'+refsCit().map(([,x])=>abnt(x)).join('').length;
+ box.innerHTML=FINAL_REF_SECS.map(([t,ids],i)=>`<div class="kicker" style="margin:14px 0 4px">2.${i+1} ${esc(t)}</div>`+ids.filter(id=>cs.some(k=>k.id===id)).map(id=>`<label class="f">${esc(concName(id))} <span class="muted">(síntese, a mesma da aba Conceitos)</span><textarea data-p="conc/${id}/sintese" style="min-height:150px"></textarea></label>`).join('')).join('');
+ const RS=[['3.1 Análise do conflito','planos/p2/texto'],['3.3 Estratégias de mediação','planos/p3/texto'],['3.4 Protocolo de convivência','planos/p4/texto'],['3.5 Mecanismos de governança','planos/p5/texto'],['3.6 Indicadores de monitoramento','planos/p6/texto'],['3.7 Plano de comunicação e formação','planos/p7/texto'],['3.8 Reflexão crítica','planos/p8/texto']];
+ $('#finRes').innerHTML=RS.map(([t,p])=>{let x=`<label class="f">${esc(t)} <span class="muted">(o mesmo texto da aba Propostas)</span><textarea data-p="${p}" style="min-height:${p.endsWith('p5/texto')?360:220}px"></textarea></label>`;
+  if(t.startsWith('3.1'))x+=`<label class="f">3.2 Mapa de atores <span class="muted">(a frase com a matriz e a Figura 1 saem da aba Mapa de atores; aqui vai a análise)</span><textarea data-p="rel/fMapa" style="min-height:180px"></textarea></label>`;
+  if(t.startsWith('3.8'))x+=`<label class="f">3.8 Frase que apresenta o quadro de riscos<textarea data-p="rel/fRiscosTxt" style="min-height:70px"></textarea></label><label class="f">Quadro de riscos <span class="muted">(uma linha por risco: Risco | Resposta prevista | Responsável)</span><textarea data-p="rel/riscos" style="min-height:260px;font-size:13px"></textarea></label>`;
+  return x}).join('');
+ $('#finRefs').innerHTML=refsCit().map(([,x])=>`<p style="margin:0 0 8px">${abnt(x)}</p>`).join('')||'<p class="muted">Nenhuma referência.</p>';
+ syncBound();finStatus();if(!$('#finDocWrap').hidden)$('#finDoc').innerHTML=finalHTML(finData())}
+var finSig='';function finRefresh(){const v=$('#v-final');if(!v||!v.classList.contains('on'))return;const sig=allConc().map(k=>k.id).join()+'|'+refsCit().length+'|'+refsCit().map(([,x])=>abnt(x)).join('').length;
+ if(sig!==finSig){finSig=sig;const act=document.activeElement;if(!act||!$('#finForm').contains(act)){drawFinalEd();return}}syncBound();finStatus()}
+var finT;function finEdited(p){if(!$('#v-final')||!$('#v-final').classList.contains('on'))return;if(!/^(rel|conc|planos|mapa|ind|flx|refs|papeis|rot)\//.test(p))return;finStatus();
+ if(!$('#finDocWrap').hidden){clearTimeout(finT);finT=setTimeout(()=>{$('#finDoc').innerHTML=finalHTML(finData())},600)}}
+function finStatus(){const e=$('#finStatus');if(!e)return;const f=finalData();const words=t=>String(t||'').trim().split(/\s+/).filter(Boolean).length;
+ const w=words(f.intro)+words(f.refIntro)+f.ref.flat(2).reduce((a,x)=>a+words(x),0)+words(f.res)+words(f.mapaTxt)+['p2','p3','p4','p5','p6','p7','p8'].reduce((a,k)=>a+words((f.plano[k]||[])[1]),0)+words(f.riscosTxt);
+ const pg=Math.round(w/330);const faltam=[!f.professor&&'professor',!f.problemaN&&'problema nº',!(S.rel||{}).data&&'data de entrega',!f.video&&'link do vídeo'].filter(Boolean);
+ e.innerHTML=`Corpo do texto: cerca de ${w.toLocaleString('pt-BR')} palavras, perto de ${pg} páginas sem contar figuras e quadros (o professor pede de 10 a 20).`+(faltam.length?`<br>Falta preencher: ${faltam.join(', ')}.`:'')}
+$('#finPrev').addEventListener('click',()=>{$('#finDoc').innerHTML=finalHTML(finData());$('#finDocWrap').hidden=false;$('#finDocWrap').scrollIntoView({block:'start'})});
+$('#finClose').addEventListener('click',()=>{$('#finDocWrap').hidden=true});
+$('#finPrint').addEventListener('click',()=>{$('#printArea').innerHTML=finalHTML(finData());try{window.print()}catch(e){toast('A impressão não abriu. Use o endereço do painel no GitHub.')}});
+$('#finWord').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;const t=b.textContent;b.textContent='Gerando o Word…';
+ try{const blob=await finalDocx(finData());const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Relatorio_Final_Equipe'+(((S.rel||{}).grupo)||'03')+'.docx';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);toast('Word gerado. Se o download não começar, abra o painel pelo endereço do GitHub.')}
+ catch(err){console.error(err);toast('Não foi possível gerar o Word: '+(err&&err.message||err))}finally{b.disabled=false;b.textContent=t}});
+/* ====================== exportação do Relatório Final em Word (.docx), sem bibliotecas ====================== */
+const ZIPC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function zcrc(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=ZIPC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){const enc=new TextEncoder();const parts=[],cen=[];let off=0;
+ const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+ files.forEach(([name,data])=>{const nb=enc.encode(name);const d=typeof data==='string'?enc.encode(data):data;const crc=zcrc(d);
+  const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0)]);
+  parts.push(lh,nb,d);cen.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0x21),...u32(crc),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off)]),nb);
+  off+=lh.length+nb.length+d.length});
+ const csz=cen.reduce((a,x)=>a+x.length,0);const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(csz),...u32(off),...u16(0)]);
+ return new Blob([...parts,...cen,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+function svgPng(svg,scale){return new Promise((ok,no)=>{let s=String(svg);if(!/xmlns=/.test(s))s=s.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+ const vb=(s.match(/viewBox="([^"]+)"/)||[])[1];let w=+((s.match(/<svg[^>]*\swidth="([\d.]+)/)||[])[1]||0),h=+((s.match(/<svg[^>]*\sheight="([\d.]+)/)||[])[1]||0);
+ if(vb){const v=vb.split(/[\s,]+/).map(Number);if(!w||!h){w=v[2];h=v[3]}}if(!w||!h){w=800;h=1200}
+ s=s.replace(/<svg([^>]*?)\swidth="[^"]*"/,'<svg$1').replace(/<svg([^>]*?)\sheight="[^"]*"/,'<svg$1').replace('<svg','<svg width="'+w+'" height="'+h+'"');
+ const img=new Image();const url=URL.createObjectURL(new Blob([s],{type:'image/svg+xml;charset=utf-8'}));
+ img.onload=()=>{try{const c=document.createElement('canvas');c.width=Math.round(w*scale);c.height=Math.round(h*scale);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  c.toBlob(b=>{if(!b)return no(new Error('imagem vazia'));b.arrayBuffer().then(a=>ok({data:new Uint8Array(a),w,h}))},'image/png')}catch(e){no(e)}};
+ img.onerror=()=>no(new Error('não foi possível desenhar o fluxograma'));img.src=url})}
+async function finalDocx(d){const f=d.final;const ano=(String(d.data||todayISO()).match(/\d{4}/)||[String(new Date().getFullYear())])[0];
+ const X=t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const W=9071;let figN=0,quaN=0,imgs=[],dprId=1;
+ const rpr=o=>`<w:rPr>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.sz&&o.sz!==24?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:''}${o.color?`<w:color w:val="${o.color}"/>`:''}</w:rPr>`;
+ const R=(t,o={})=>String(t).split('\t').map((x,i)=>(i?`<w:r>${rpr(o)}<w:tab/></w:r>`:'')+(x?`<w:r>${rpr(o)}<w:t xml:space="preserve">${X(x)}</w:t></w:r>`:'')).join('');
+ const ppr=o=>`<w:pPr>${o.style?`<w:pStyle w:val="${o.style}"/>`:''}${o.keepNext?'<w:keepNext/>':''}${o.brk?'<w:pageBreakBefore/>':''}${o.tabs||''}<w:spacing w:before="${o.before||0}" w:after="${o.after||0}" w:line="${o.line||360}" w:lineRule="auto"/>${o.left||o.first?`<w:ind w:left="${o.left||0}" w:firstLine="${o.first||0}"/>`:''}<w:jc w:val="${o.jc||'both'}"/></w:pPr>`;
+ const Pr=(runs,o={})=>`<w:p>${ppr(o)}${runs}</w:p>`;
+ const P=t=>Pr(R(t),{first:709});const PP=t=>String(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).map(P).join('');
+ const C=(t,o={})=>Pr(t?R(t,o):'',{jc:'center',...o});const blank=n=>Array.from({length:n},()=>Pr('',{})).join('');
+ const H1=(t,o={})=>Pr(R(t.toUpperCase(),{b:1}),{style:'Heading1',brk:o.brk!==false,keepNext:1,after:240,jc:o.jc||'left'});
+ const H2=t=>Pr(R(t,{b:1}),{style:'Heading2',keepNext:1,before:240,after:120,jc:'left'});
+ const cap=(k,t)=>Pr(R(k,{b:1,sz:20})+R(' – '+t,{sz:20}),{keepNext:1,before:240,after:80,line:240,jc:'left'});
+ const fonte=()=>Pr(R('Fonte: Elaborado pelo grupo ('+ano+').',{sz:20}),{before:60,after:240,line:240,jc:'left'});
+ const htmlRuns=(h,sz)=>{const out=[];const re=/<(\/?)(b|i|strong|em)>/g;let b=0,it=0,last=0,m;h=String(h);const txt=x=>{const e=document.createElement('textarea');e.innerHTML=x.replace(/<[^>]+>/g,'');return e.value};
+  while((m=re.exec(h))){const t=txt(h.slice(last,m.index));if(t)out.push(R(t,{b,i:it,sz}));const on=!m[1];if(m[2]==='b'||m[2]==='strong')b=on;else it=on;last=re.lastIndex}
+  const t=txt(h.slice(last));if(t)out.push(R(t,{b,i:it,sz}));return out.join('')};
+ const bd='<w:top w:val="single" w:sz="4" w:color="000000"/><w:left w:val="single" w:sz="4" w:color="000000"/><w:bottom w:val="single" w:sz="4" w:color="000000"/><w:right w:val="single" w:sz="4" w:color="000000"/><w:insideH w:val="single" w:sz="4" w:color="000000"/><w:insideV w:val="single" w:sz="4" w:color="000000"/>';
+ const widths=p=>{const ws=p.map(x=>Math.round(W*x/100));ws[ws.length-1]=W-ws.slice(0,-1).reduce((a,b)=>a+b,0);return ws};
+ const cellP=(t,o)=>Pr(R(String(t||''),o),{line:240,jc:o.jc||'left',keepNext:o.kn});
+ const TC=(w,inner,fill)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${fill?`<w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>`:''}</w:tcPr>${inner}</w:tc>`;
+ const table=(head,rows,pct,sz)=>{const ws=widths(pct);
+  return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="30" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`+
+  `<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>${head.map((h,i)=>TC(ws[i],cellP(h,{b:1,sz}),'F2F2F2')).join('')}</w:tr>`+rows.map(r=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${r.map((c,i)=>TC(ws[i],cellP(c,{sz}))).join('')}</w:tr>`).join('')+'</w:tbl>'};
+ const quadro=(t,h,r,p,sz)=>cap('Quadro '+(++quaN),t)+table(h,r,p,sz)+fonte();
+ /* matriz poder × interesse como tabela do Word */
+ const SIM={fav:'▲',amb:'●',con:'▼'},LV=['alto','médio','baixo'],IV=['baixo','médio','alto'];const ok=f.mapa.filter(a=>a.p&&a.i);
+ const matriz=()=>{const ws=widths([16,28,28,28]);const g='<w:top w:val="single" w:sz="12" w:color="FFFFFF"/><w:left w:val="single" w:sz="12" w:color="FFFFFF"/><w:bottom w:val="single" w:sz="12" w:color="FFFFFF"/><w:right w:val="single" w:sz="12" w:color="FFFFFF"/><w:insideH w:val="single" w:sz="12" w:color="FFFFFF"/><w:insideV w:val="single" w:sz="12" w:color="FFFFFF"/>';
+  return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblBorders>${g}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`+
+  `<w:tr><w:trPr><w:cantSplit/></w:trPr>${TC(ws[0],cellP('',{kn:1}))}${IV.map((i,k)=>TC(ws[k+1],cellP('Interesse '+i,{b:1,sz:19,jc:'center',kn:1}))).join('')}</w:tr>`+
+  LV.map(p=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${TC(ws[0],cellP('Poder '+p,{b:1,sz:19,kn:1}))}${IV.map((i,k)=>{const xs=ok.filter(a=>a.p===p&&a.i===i);return TC(ws[k+1],xs.length?xs.map(a=>cellP((SIM[a.s]||'')+' '+a.n,{sz:19,kn:1})).join(''):cellP('',{kn:1}),'EEF0EC')}).join('')}</w:tr>`).join('')+'</w:tbl>'};
+ const legenda=()=>Pr(R('▲ favorável às PICs     ● ambivalente     ▼ contrária às PICs',{sz:18}),{jc:'center',before:60,line:240});
+ const figMatriz=()=>cap('Figura '+(++figN),'Matriz poder × interesse dos atores do caso')+matriz()+legenda()+fonte();
+ const drawing=(rid,wpt,hpt)=>{const cx=Math.round(wpt*12700),cy=Math.round(hpt*12700),id=dprId++;
+  return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="Figura ${id}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="imagem${id}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`};
+ let fluxoFig='';
+ if(f.fluxo){try{const im=await svgPng(f.fluxo,3);const rid='rIdImg'+(imgs.length+1);imgs.push(['word/media/fluxo.png',im.data,rid]);let wpt=330,hpt=wpt*im.h/im.w;if(hpt>640){hpt=640;wpt=hpt*im.w/im.h}
+  fluxoFig=cap('Figura '+'§F','Fluxograma da mediação em duas trilhas')+Pr(drawing(rid,wpt,hpt),{jc:'center',line:240,keepNext:1})+fonte()}catch(e){console.warn(e)}}
+ const anx=t=>String(t||'').replace(/Anexo 1\b/g,'Anexo A').replace(/Anexo 2\b/g,'Anexo C').replace(/Anexo 3\b/g,'Anexo D');
+ const nomes=(d.componentes||[]).map(c=>c[0]).filter(Boolean);
+ /* capa, folha de rosto, identificação e sumário */
+ let pre=C('UNIVERSIDADE FEDERAL DO VALE DO SÃO FRANCISCO',{b:1})+C('PROGRAMA DE PÓS-GRADUAÇÃO EM DINÂMICAS DE DESENVOLVIMENTO DO SEMIÁRIDO',{b:1})+blank(3)+nomes.map(n=>C(n.toUpperCase())).join('')+blank(7)+C(CASO.toUpperCase(),{b:1})+C('Relatório Final')+blank(9)+C(f.cidade)+C(ano);
+ pre+=Pr('',{brk:1})+nomes.map(n=>C(n.toUpperCase())).join('')+blank(8)+C(CASO.toUpperCase(),{b:1})+C('Relatório Final')+blank(2)+
+  Pr(R('Relatório Final apresentado à disciplina '+DISC+', do Programa de Pós-Graduação em Dinâmicas de Desenvolvimento do Semiárido da Universidade Federal do Vale do São Francisco, como requisito de avaliação.',{sz:20}),{left:4535,line:240})+
+  (f.professor?Pr(R('Professor: '+f.professor,{sz:20}),{left:4535,line:240,before:240,jc:'left'}):'')+blank(6)+C(f.cidade)+C(ano);
+ const L=(k,v)=>Pr(R(k+' ',{b:1})+R(v),{jc:'left'});
+ pre+=Pr('',{brk:1})+L('Disciplina:',DISC)+L('Laboratório de Caso:',CASO)+Pr(R('Componentes do grupo:',{b:1}),{before:200,after:80,jc:'left'})+table(['Nome','Papel'],d.componentes||[],[66,34],22)+
+  Pr(R('Grupo nº: ',{b:1})+R((d.grupo||'')+'     ')+R('Problema nº: ',{b:1})+R((f.problemaN||'')+'     ')+R('Data de entrega: ',{b:1})+R(fmtD(d.data)),{before:200,jc:'left'});
+ const SUM=[['1','Introdução',1],['2','Referencial teórico',1],...f.ref.map((r,i)=>['2.'+(i+1),r[0],2]),['3','Resultado',1],...FINAL_RES_SECS.map((r,i)=>['3.'+(i+1),r[0],2]),['4','Referências',1],['','Anexo A – Mapa de atores',1],['','Anexo B – Plano de Mediação e Governança Colaborativa',1],['','Anexo C – Fluxograma de mediação',1],['','Anexo D – Planilha de indicadores',1],...((f.video||f.link)?[['','Anexo E – Vídeo e ferramenta de apoio',1]]:[])];
+ const tabs=`<w:tabs><w:tab w:val="left" w:pos="850"/><w:tab w:val="right" w:leader="dot" w:pos="${W}"/></w:tabs>`;
+ const sumLine=([n,t,l])=>{const tx=l===1&&n?t.toUpperCase():t;return Pr(R((n?n+'\t':'')+tx+'\t',{b:l===1&&!!n}),{tabs,jc:'left'})};
+ const lines=SUM.map(sumLine);
+ pre+=Pr(R('SUMÁRIO',{b:1}),{brk:1,jc:'center',after:240})+lines[0].replace(/<w:pPr>(.*?)<\/w:pPr>/,'<w:pPr>$1</w:pPr><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-2" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r>')+lines.slice(1,-1).join('')+lines[lines.length-1].replace(/<\/w:p>$/,'<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>');
+ const pg='<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1701" w:right="1134" w:bottom="1134" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/>';
+ pre+=`<w:p><w:pPr><w:sectPr>${pg}</w:sectPr></w:pPr></w:p>`;
+ /* corpo */
+ let b=H1('1 Introdução',{brk:false})+PP(f.intro);
+ b+=H1('2 Referencial teórico')+PP(f.refIntro)+f.ref.map(([t,ps],i)=>H2('2.'+(i+1)+' '+t)+ps.map(PP).join('')).join('');
+ b+=H1('3 Resultado')+PP(f.res);
+ const quad=LV.flatMap(p=>IV.map(i=>[p,i,ok.filter(a=>a.p===p&&a.i===i).map(a=>a.n)])).filter(x=>x[2].length);
+ FINAL_RES_SECS.forEach(([t,k],i)=>{b+=H2('3.'+(i+1)+' '+t);
+  if(k==='mapa')b+=P('A classificação dos atores pela matriz poder × interesse (MENDELOW, 1991) está sintetizada na Figura 1 e detalhada no Anexo A. '+quad.map(([p,i,ns])=>'Com poder '+p+' e interesse '+i+': '+ns.join(', ')).join('. ')+'.')+figMatriz()+PP(f.mapaTxt);
+  else b+=PP(anx((f.plano[k]||[])[1]));
+  if(k==='p8'&&f.riscos.length)b+=PP(f.riscosTxt)+quadro('Riscos de implementação e respostas previstas',['Risco','Resposta prevista','Responsável'],f.riscos,[30,48,22],18)});
+ if(f.link)b+=P('O Painel do Caso Caatinga Velha pode ser acessado em: '+f.link+'.');
+ b+=H1('4 Referências',{jc:'center'})+(d.refs||[]).map(r=>Pr(htmlRuns(r,24),{line:240,after:240,jc:'left'})).join('');
+ if((d.cons||[]).length)b+=Pr(R('OBRAS CONSULTADAS',{b:1}),{jc:'center',before:240,after:240})+d.cons.map(r=>Pr(htmlRuns(typeof r==='string'?r:abnt(r[1]||r),24),{line:240,after:240,jc:'left'})).join('');
+ /* anexos */
+ const POST={fav:'Favorável',amb:'Ambivalente',con:'Contrária'};
+ b+=H1('Anexo A – Mapa de atores',{jc:'center'})+figMatriz()+quadro('Matriz de atores: poder, interesse, postura e estratégia',['Ator','Poder','Interesse','Postura','Interesse real','Estratégia'],ok.map(a=>[a.n,a.p,a.i,POST[a.s]||'',a.int,a.est]),[13,8,9,11,27,32],16)+quadro('Alianças e oposições',['Ator','Aliados','Opositores'],ok.map(a=>[a.n,a.ali,a.opo]),[16,42,42],16);
+ b+=H1('Anexo B – Plano de Mediação e Governança Colaborativa',{jc:'center'});
+ Object.entries(f.plano).forEach(([id,[t,x]],i)=>{b+=Pr(R((i+1)+' '+t,{b:1}),{keepNext:1,before:240,after:120,jc:'left'})+(id==='p9'?P('Os anexos do plano correspondem, neste relatório, ao Anexo A (mapa de atores), ao Anexo C (fluxograma de mediação) e ao Anexo D (planilha de indicadores).'):PP(anx(x)))});
+ b+=H1('Anexo C – Fluxograma de mediação',{jc:'center'})+(fluxoFig?fluxoFig.replace('§F',String(++figN)):P('Fluxograma disponível na aba Fluxograma do painel.'));
+ b+=H1('Anexo D – Planilha de indicadores',{jc:'center'})+quadro('Indicadores de monitoramento do plano',['Indicador','Ponto de partida','Meta','Periodicidade','Prazo','Fonte do dado','Responsável'],f.ind,[19,14,17,13,10,13,14],16);
+ if(f.video||f.link)b+=H1('Anexo E – Vídeo e ferramenta de apoio',{jc:'center'})+(f.video?PP(String(f.videoTxt).trim()+' Disponível em: '+f.video+'.'):'')+(f.link?PP(String(f.painelTxt).trim()+' Disponível em: '+f.link+'.'):'');
+ const start=4;
+ b+=`<w:sectPr><w:headerReference w:type="default" r:id="rIdH1"/>${pg}<w:pgNumType w:start="${start}"/></w:sectPr>`;
+ const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"';
+ const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ${NS}><w:body>${pre}${b}</w:body></w:document>`;
+ const rf='<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>';
+ const hs=(id,name,lvl)=>`<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:outlineLvl w:val="${lvl}"/></w:pPr><w:rPr>${rf}<w:b/><w:sz w:val="24"/></w:rPr></w:style>`;
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr>${rf}<w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="pt-BR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${hs('Heading1','heading 1',0)}${hs('Heading2','heading 2',1)}<w:style w:type="paragraph" w:styleId="TOC1"><w:name w:val="toc 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="${W}"/></w:tabs></w:pPr><w:rPr><w:b/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="TOC2"><w:name w:val="toc 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:pPr><w:tabs><w:tab w:val="right" w:leader="dot" w:pos="${W}"/></w:tabs></w:pPr></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:tblPr><w:tblCellMar><w:left w:w="108" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>`;
+ const settings=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:updateFields w:val="true"/><w:defaultTabStop w:val="709"/><w:lang w:val="pt-BR"/></w:settings>`;
+ const header=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="right"/></w:pPr><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t>${start}</w:t></w:r><w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r></w:p></w:hdr>`;
+ const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rIdT" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/><Relationship Id="rIdH1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>${imgs.map(([p,,rid])=>`<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${p.replace('word/','')}"/>`).join('')}</Relationships>`;
+ const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/><Override PartName="/word/header1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml"/></Types>`;
+ const root=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+ return zipStore([['[Content_Types].xml',ct],['_rels/.rels',root],['word/document.xml',doc],['word/styles.xml',styles],['word/settings.xml',settings],['word/header1.xml',header],['word/_rels/document.xml.rels',rels],...imgs.map(([p,d])=>[p,d])])}
 </script>
 </body>
 </html>
